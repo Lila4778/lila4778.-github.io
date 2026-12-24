@@ -1,0 +1,3039 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>하루3분 인요가</title>
+<style>
+  /*
+    Look exploration (3 distinct physical things):
+    1. Wet Korean hanji scroll with sumi ink brush lines (ivory / charcoal)
+    2. Dawn yoga studio linen mat & bolster bathed in low morning sunlight (warm sage mat / deep moss night)
+    3. Brass Tibetan singing bowl & hemp cushion with soft incense haze (amber / slate)
+
+    Chosen: #2 — A calm linen yoga mat at dawn in LILA YOGA studio.
+    Ground: Warm sunlit linen-sage (#E6ECE4) in light mode, deep moss-slate (#1B231D) in dark mode.
+    Spirit: "You don't have to do the pose — just watching and breathing for 3 minutes is meditation."
+    The real Instagram reel plays softly inside a quiet arched window beside the breathing ring
+    and real Tibetan singing bowl audio.
+  */
+
+  :root {
+    --ground: #F5F7F5;
+    --mat: #ECF1EC;
+    --mat-deep: #DDE6DE;
+    --ink: #1A2420;
+    --ink-soft: #4C5D55;
+    --ink-faint: #71837A;
+    --accent: #527A6A;
+    --line: rgba(26, 36, 32, 0.08);
+    --line-strong: rgba(26, 36, 32, 0.16);
+    --ring-track: rgba(26, 36, 32, 0.09);
+    --ring-fill: #527A6A;
+    --btn-bg: #1F3029;
+    --btn-ink: #F7FAF8;
+    --stamp: #7C5C6E;
+    --paper: rgba(255, 255, 255, 0.88);
+    --frame-bg: #1B2420;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #111614;
+      --mat: #19211E;
+      --mat-deep: #232E29;
+      --ink: #ECF2EE;
+      --ink-soft: #B2C0B8;
+      --ink-faint: #84948B;
+      --accent: #8EC0AA;
+      --line: rgba(236, 242, 238, 0.09);
+      --line-strong: rgba(236, 242, 238, 0.20);
+      --ring-track: rgba(236, 242, 238, 0.11);
+      --ring-fill: #7FB59E;
+      --btn-bg: #DDE8E2;
+      --btn-ink: #111614;
+      --stamp: #D99FAF;
+      --paper: rgba(255, 255, 255, 0.06);
+      --frame-bg: #0C100E;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse at 18% -6%, rgba(114, 163, 143, 0.16), transparent 55%),
+      radial-gradient(ellipse at 85% 18%, rgba(210, 228, 219, 0.42), transparent 50%);
+    z-index: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(157, 192, 160, 0.08), transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(255, 255, 255, 0.015) 3px,
+          rgba(255, 255, 255, 0.015) 4px
+        );
+    }
+  }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 18px calc(46px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 680px) {
+    .sheet {
+      max-width: 840px;
+      padding: 28px 28px 52px;
+    }
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .cycle-count {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* Challenge progress banner */
+  .challenge-card {
+    margin-top: 12px;
+    padding: 14px 15px;
+    border-radius: 16px;
+    background: var(--mat);
+    border: 1px solid var(--line-strong);
+    display: grid;
+    gap: 11px;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .challenge-card.ascended {
+    background: linear-gradient(135deg, rgba(122, 86, 142, 0.14), rgba(201, 154, 46, 0.14));
+    border-color: rgba(122, 86, 142, 0.45);
+    box-shadow: 0 8px 26px rgba(122, 86, 142, 0.12);
+  }
+
+  .challenge-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stage-badge-wrap {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .stage-name-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stage-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+
+  .stage-name {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .stage-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .challenge-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .date-picker-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0 10px 0 12px;
+    min-height: 36px;
+  }
+
+  .start-date-input {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .challenge-progress-row {
+    display: grid;
+    gap: 7px;
+  }
+
+  .progress-segments {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .prog-seg {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .prog-seg.filled {
+    background: var(--seg-color, var(--ring-fill));
+  }
+
+  .challenge-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .challenge-range {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  .challenge-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .text-link-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 2px 0;
+    min-height: 30px;
+  }
+
+  .text-link-btn:active { opacity: 0.7; }
+
+  .tier-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .tier-list[hidden] { display: none; }
+
+  .tier-item {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: grid;
+    gap: 2px;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  .tier-item.reached {
+    color: var(--ink);
+    border-color: var(--tier-color, var(--line-strong));
+  }
+
+  .tier-item.current {
+    background: var(--ground);
+    box-shadow: 0 0 0 1.5px var(--tier-color, var(--ink));
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tier-item-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .tier-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tier-color, var(--line-strong));
+    opacity: 0.4;
+  }
+
+  .tier-item.reached .tier-dot,
+  .tier-item.current .tier-dot {
+    opacity: 1;
+  }
+
+  .tier-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 12.5px;
+  }
+
+  .tier-step-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+  }
+
+  .reset-confirm-bar {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .reset-confirm-bar[hidden] { display: none; }
+
+  .reset-confirm-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-pill-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .mini-pill-btn.confirm {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+
+  /* 7-day circular beads */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 12px 0 4px;
+  }
+
+  .day-bead {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: inherit;
+    transition: transform 0.15s ease;
+  }
+
+  .day-bead:active { transform: scale(0.93); }
+
+  .bead-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    display: grid;
+    place-items: center;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: all 0.22s ease;
+    position: relative;
+  }
+
+  .day-bead.is-today .bead-circle {
+    border-style: dashed;
+    border-color: var(--ink-soft);
+  }
+
+  .day-bead.active .bead-circle {
+    border-style: solid;
+    border-color: var(--ink);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    box-shadow: 0 0 0 4px var(--mat);
+  }
+
+  .day-bead.done .bead-circle {
+    border-style: solid;
+    border-color: var(--tier-color, var(--stamp));
+    background: var(--tier-color, var(--stamp));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .day-bead.done.active .bead-circle {
+    box-shadow: 0 0 0 4px var(--mat), 0 0 0 6px var(--tier-color, var(--stamp));
+  }
+
+  .day-bead.done .bead-label {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .bead-date {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    line-height: 1.1;
+  }
+
+  .bead-label {
+    font-size: 10px;
+    letter-spacing: 0.01em;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+
+  .day-bead.active .bead-label,
+  .day-bead.active .bead-date {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Body & Mind weather check */
+  .weather-check {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    margin-top: 8px;
+  }
+
+  .weather-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+
+  .weather-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .weather-summary {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: right;
+    word-break: keep-all;
+  }
+
+  .weather-rows {
+    display: grid;
+    gap: 7px;
+  }
+
+  .weather-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .weather-row-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .weather-options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .w-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .w-btn:active { transform: scale(0.95); }
+
+  .w-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .w-btn.selected {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-ink);
+    font-weight: 600;
+  }
+
+  /* Weather-based recommendation strip */
+  .weather-rec {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--mat);
+    border: 1px solid var(--line-strong);
+    display: grid;
+    gap: 8px;
+    text-align: left;
+    animation: recFade 0.22s ease;
+  }
+
+  .weather-rec[hidden] {
+    display: none;
+  }
+
+  @keyframes recFade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .rec-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .rec-picks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .rec-pose-name {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-weight: 600;
+  }
+
+  .rec-chakra-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .rec-reason {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .rec-quote-preview {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line-strong);
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .rec-quote-preview span {
+    display: block;
+    margin-top: 2px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  .rec-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .rec-apply-btn {
+    appearance: none;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+
+  .rec-apply-btn:active { transform: scale(0.96); }
+
+  .rec-applied-tag {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .quote-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .quote-head .section-heading {
+    margin: 0;
+  }
+
+  .quote-reset-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    font-family: inherit;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px 2px;
+    min-height: 32px;
+  }
+
+  .quote-reset-btn[hidden] { display: none; }
+
+  /* Main meditation stage */
+  .stage {
+    padding: 20px 0 8px;
+    text-align: center;
+  }
+
+  .meditation-whisper {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .pose-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  .pose-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 6px 0 0;
+    word-break: keep-all;
+  }
+
+  /* Meditation window: arched reel + breathing timer ring side-by-side on wide, stacked gracefully on phone */
+  .meditation-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    justify-items: center;
+    margin: 22px auto 16px;
+  }
+
+  @media (min-width: 640px) {
+    .meditation-pair {
+      grid-template-columns: 240px 248px;
+      justify-content: center;
+      gap: 34px;
+    }
+  }
+
+  .video-arch {
+    position: relative;
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 9 / 12;
+    border-radius: 120px 120px 20px 20px;
+    overflow: hidden;
+    background: var(--frame-bg);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 28px rgba(34, 43, 35, 0.09);
+  }
+
+  .video-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.92) brightness(0.95);
+    transition: opacity 0.4s ease;
+  }
+
+  .video-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(22, 29, 23, 0.48) 0%,
+      rgba(22, 29, 23, 0.04) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .video-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    color: rgba(246, 249, 244, 0.92);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: var(--ink-soft);
+    background: var(--mat);
+    text-align: center;
+  }
+
+  .video-placeholder svg {
+    width: 96px;
+    height: 68px;
+    color: var(--ink);
+  }
+
+  .video-placeholder span {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  /* Breathing ring */
+  .timer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 228px;
+    height: 228px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+  }
+
+  .breath-halo {
+    position: absolute;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    background: var(--mat);
+    transition: transform 3.8s cubic-bezier(0.37, 0, 0.63, 1), opacity 1.5s ease;
+    opacity: 0.85;
+  }
+
+  .breath-halo.inhale { transform: scale(1.18); opacity: 1; }
+  .breath-halo.hold   { transform: scale(1.18); opacity: 0.92; }
+  .breath-halo.exhale { transform: scale(0.90); opacity: 0.68; }
+
+  .timer-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring-track {
+    fill: none;
+    stroke: var(--ring-track);
+    stroke-width: 3;
+  }
+
+  .ring-progress {
+    fill: none;
+    stroke: var(--ring-fill);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s linear;
+  }
+
+  .ring-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+  }
+
+  .timer-digits {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+
+  .breath-cue {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    min-height: 22px;
+    word-break: keep-all;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 0 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+
+  .btn-primary:active { transform: scale(0.96); }
+
+  .btn-ghost {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.14s ease;
+  }
+
+  .btn-ghost:active { transform: scale(0.96); }
+
+  .dur-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .dur-opt {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    font-family: inherit;
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .dur-opt.active {
+    color: var(--ink);
+    background: var(--mat);
+    font-weight: 600;
+  }
+
+  .sound-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 22px;
+  }
+
+  .sound-toggle {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12.5px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+
+  .sound-toggle svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sound-toggle.on {
+    background: var(--mat);
+    border-color: var(--ink-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* 7 Chakra Singing Bowl selector */
+  .chakra-section {
+    max-width: 560px;
+    margin: 4px auto 22px;
+    padding: 16px 0 6px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .chakra-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0 2px;
+  }
+
+  .chakra-heading {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .chakra-active-label {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .chakra-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .chakra-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 4px 1px;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: inherit;
+    transition: transform 0.15s ease;
+  }
+
+  .chakra-btn:active { transform: scale(0.91); }
+
+  .chakra-orb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--c-hex);
+    opacity: 0.72;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .chakra-btn.active .chakra-orb {
+    opacity: 1;
+    transform: scale(1.1);
+    border-color: var(--ground);
+    box-shadow: 0 0 0 2.5px var(--c-hex), 0 6px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  .chakra-name {
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .chakra-btn.active .chakra-name {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Lower reading & transcription grid */
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 6px;
+  }
+
+  @media (min-width: 680px) {
+    .content-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  .section-block {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    text-align: left;
+  }
+
+  .section-heading {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 14.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .step-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding-top: 2px;
+  }
+
+  .gentle-note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    word-break: keep-all;
+  }
+
+  .quote-text {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 8px;
+    word-break: keep-all;
+  }
+
+  .quote-source {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+
+  .quote-sanskrit {
+    font-style: italic;
+    color: var(--ink-faint);
+    display: block;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .copy-field {
+    width: 100%;
+    min-height: 92px;
+    resize: vertical;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .copy-field:focus { border-color: var(--ink); }
+
+  .copy-field::placeholder {
+    color: var(--ink-faint);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13.5px;
+  }
+
+  .copy-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .save-hint {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+  }
+
+  .stamp-row {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .stamp-btn {
+    appearance: none;
+    border: 1.5px solid var(--stamp);
+    background: transparent;
+    color: var(--stamp);
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .stamp-btn:active { transform: scale(0.96); }
+
+  .stamp-btn.is-done {
+    background: var(--stamp);
+    color: #FFFFFF;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .stamp-btn.is-done { color: #1B231D; }
+  }
+
+  .footer-link {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .quiet-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  .quiet-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Simple 2-tab switcher */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--mat);
+    border: 1px solid var(--line);
+  }
+
+  .view-tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .view-tab-btn.active {
+    background: var(--ground);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(34, 43, 35, 0.08);
+  }
+
+  .view-panel[hidden] { display: none; }
+
+  /* Chakra guide panel */
+  .chakra-guide-panel {
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .chakra-guide-intro {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--mat);
+    border: 1px solid var(--line);
+  }
+
+  .chakra-guide-intro h2 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .chakra-guide-intro p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .chakra-guide-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .chakra-guide-card {
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    display: grid;
+    gap: 9px;
+  }
+
+  .chakra-guide-card.is-selected {
+    border-color: var(--c-hex, var(--ring-fill));
+    box-shadow: 0 0 0 1px var(--c-hex, var(--ring-fill));
+  }
+
+  .cg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cg-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cg-orb {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--c-hex);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .cg-name {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cg-sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .cg-hz {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+
+  .cg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .cg-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cg-affirm {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--mat);
+    padding: 10px 12px;
+    border-radius: 12px;
+    word-break: keep-all;
+  }
+
+  .cg-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cg-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .cg-btn.primary {
+    background: var(--c-hex, var(--btn-bg));
+    border-color: var(--c-hex, var(--btn-bg));
+    color: #fff;
+  }
+
+  .cg-btn:active { transform: scale(0.97); }
+
+  /* 7-day completion summary report card */
+  .summary-card {
+    margin-top: 12px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(122, 86, 142, 0.12), rgba(201, 154, 46, 0.10) 55%, var(--paper));
+    border: 1px solid rgba(122, 86, 142, 0.36);
+    display: grid;
+    gap: 14px;
+  }
+
+  .summary-card[hidden] { display: none; }
+
+  .summary-head {
+    display: grid;
+    gap: 3px;
+  }
+
+  .summary-title {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .summary-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .summary-weather-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .sw-col {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 11px;
+    padding: 7px 3px;
+    text-align: center;
+    display: grid;
+    gap: 3px;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
+
+  .sw-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+  }
+
+  .sw-val {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 10.5px;
+  }
+
+  .sw-val.empty {
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-box {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 13px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+
+  .stat-value {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .summary-rec-box {
+    border: 1px solid var(--c-hex, var(--line-strong));
+    background: var(--ground);
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .summary-rec-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .summary-rec-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .summary-rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-hex, var(--ring-fill));
+  }
+
+  .summary-rec-pose {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .summary-rec-reason {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  .summary-quote {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--mat);
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="top-bar">
+    <h1 class="app-title">하루3분 인요가</h1>
+    <div class="cycle-count" id="cycleCount">0 / 7 · 시작 전</div>
+  </header>
+
+  <nav class="view-tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" class="view-tab-btn active" id="tabMeditation" role="tab" aria-selected="true">오늘 명상</button>
+    <button type="button" class="view-tab-btn" id="tabChakraGuide" role="tab" aria-selected="false">차크라 안내</button>
+  </nav>
+
+  <div class="view-panel" id="panelMeditation" role="tabpanel">
+
+  <section class="challenge-card" id="challengeCard" aria-label="7일 도전 현황">
+    <div class="challenge-top">
+      <div class="stage-badge-wrap">
+        <div class="stage-name-line">
+          <span class="stage-dot" id="stageDot"></span>
+          <h2 class="stage-name" id="stageName">고요의 문 앞</h2>
+        </div>
+        <p class="stage-desc" id="stageDesc">첫 숨을 남기면 1단계 · 씨앗이 열려요.</p>
+      </div>
+      <div class="challenge-meta-right">
+        <label class="date-picker-label" for="startDateInput">
+          <span>시작일</span>
+          <input type="date" id="startDateInput" class="start-date-input" aria-label="7일 도전 시작 날짜">
+        </label>
+      </div>
+    </div>
+
+    <div class="challenge-progress-row">
+      <div class="progress-segments" id="progressSegments"></div>
+      <div class="challenge-foot">
+        <span class="challenge-range" id="challengeRange"></span>
+        <div class="challenge-actions">
+          <button type="button" class="text-link-btn" id="toggleTiersBtn" aria-expanded="false">7단계 보기</button>
+          <button type="button" class="text-link-btn" id="newCycleBtn">새 7일 시작</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reset-confirm-bar" id="resetConfirmBar" hidden>
+      <span>완료 도장만 비우고 오늘부터 새 7일을 시작할까요? (필사·날씨는 그대로 남아요)</span>
+      <div class="reset-confirm-btns">
+        <button type="button" class="mini-pill-btn" id="cancelResetCycle">취소</button>
+        <button type="button" class="mini-pill-btn confirm" id="confirmResetCycle">새로 시작</button>
+      </div>
+    </div>
+
+    <div class="tier-list" id="tierList" hidden></div>
+  </section>
+
+  <section class="summary-card" id="summaryCard" aria-label="7일 명상 완성 총정리" hidden></section>
+
+  <nav class="week-strip" id="weekStrip" aria-label="시작일 기준 7일 인요가 명상"></nav>
+
+  <section class="weather-check" aria-label="오늘 몸과 마음 날씨 체크">
+    <div class="weather-head">
+      <h2 class="weather-title">오늘의 몸 · 마음 날씨</h2>
+      <div class="weather-summary" id="weatherSummary">가볍게 눌러 살펴보세요</div>
+    </div>
+    <div class="weather-rows">
+      <div class="weather-row">
+        <span class="weather-row-label">몸</span>
+        <div class="weather-options" id="bodyWeather"></div>
+      </div>
+      <div class="weather-row">
+        <span class="weather-row-label">마음</span>
+        <div class="weather-options" id="mindWeather"></div>
+      </div>
+    </div>
+    <div class="weather-rec" id="weatherRec" hidden></div>
+  </section>
+
+  <main class="stage">
+    <p class="meditation-whisper">자세를 따라 하지 않아도 괜찮아요 · 눈으로 바라보며 숨 쉬어 보세요</p>
+    <h2 class="pose-title" id="poseTitle"></h2>
+    <p class="pose-sub" id="poseSub"></p>
+
+    <div class="meditation-pair">
+      <div class="video-arch" id="videoArch"></div>
+
+      <div class="timer-column">
+        <div class="ring-wrap">
+          <div class="breath-halo" id="breathHalo"></div>
+          <svg class="timer-svg" viewBox="0 0 228 228" aria-hidden="true">
+            <circle class="ring-track" cx="114" cy="114" r="104"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="114" cy="114" r="104"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="timer-digits" id="timerDigits">03:00</div>
+            <div class="breath-cue" id="breathCue">바라보며 천천히 숨을 쉬어요</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn-primary" id="toggleBtn">명상 시작</button>
+          <button type="button" class="btn-ghost" id="resetBtn">다시</button>
+        </div>
+
+        <div class="dur-row" role="group" aria-label="머무는 시간">
+          <button type="button" class="dur-opt" data-sec="60">1분</button>
+          <button type="button" class="dur-opt active" data-sec="180">3분</button>
+          <button type="button" class="dur-opt" data-sec="300">5분</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sound-row" role="group" aria-label="싱잉볼 소리 설정">
+      <button type="button" class="sound-toggle on" id="bellToggle" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        시작·끝 종소리
+      </button>
+      <button type="button" class="sound-toggle" id="bgmToggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        싱잉볼 배경음
+      </button>
+    </div>
+
+    <section class="chakra-section" aria-label="일곱 차크라 싱잉볼 선택">
+      <div class="chakra-head">
+        <h3 class="chakra-heading">일곱 차크라 싱잉볼</h3>
+        <span class="chakra-active-label" id="chakraLabel">심장 · F (아나하타)</span>
+      </div>
+      <div class="chakra-strip" id="chakraStrip"></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="section-block" aria-labelledby="guideHeading">
+        <h3 class="section-heading" id="guideHeading">오늘의 3분 머무름</h3>
+        <ul class="steps" id="poseSteps"></ul>
+        <p class="gentle-note" id="gentleNote"></p>
+      </section>
+
+      <section class="section-block" aria-labelledby="quoteHeading">
+        <div class="quote-head">
+          <h3 class="section-heading" id="quoteHeading">오늘의 요가 필사</h3>
+          <button type="button" class="quote-reset-btn" id="quoteResetBtn" hidden>요일 기본 구절로</button>
+        </div>
+        <blockquote class="quote-text" id="quoteText"></blockquote>
+        <p class="quote-source" id="quoteSource"></p>
+        <textarea
+          id="copyField"
+          class="copy-field"
+          placeholder="위 구절을 천천히 따라 적어 보세요. 내 마음에 남은 한 단어도 좋아요."
+          aria-label="요가 필사 입력칸"
+        ></textarea>
+        <div class="copy-meta">
+          <span class="save-hint" id="saveHint">적는 대로 자동 저장돼요</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="stamp-row">
+      <button type="button" class="stamp-btn" id="stampBtn">오늘의 고요함 남기기</button>
+      <a class="footer-link" href="prompt:하루3분 고요함 미니앱 다운독 영상 넣거나 문구 다듬어줘">다운독 영상 추가 · 문구 수정</a>
+    </div>
+  </main>
+  </div><!-- /#panelMeditation -->
+
+  <section class="view-panel chakra-guide-panel" id="panelChakraGuide" role="tabpanel" hidden>
+    <div class="chakra-guide-intro">
+      <h2>일곱 차크라 명상 안내</h2>
+      <p>오늘 마음이 향하는 자리의 색을 골라 보세요. 소리를 먼저 들어 보고, 3분 명상에 바로 맞춰 쓸 수 있어요.</p>
+    </div>
+    <div class="chakra-guide-list" id="chakraGuideList"></div>
+  </section>
+</div>
+
+<audio id="bellAudio" src="chakra_4_heart.mp3" preload="auto"></audio>
+<audio id="bgmAudio" src="bgm_1_root.mp3" preload="auto" loop></audio>
+<div class="quiet-toast" id="quietToast" role="status" aria-live="polite"></div>
+
+<script>
+  const CHAKRAS = [
+    { id: "root",      name: "루트",   full: "물라다라",     note: "C", hz: "256Hz", file: "chakra_1_root.mp3",      bgm: "bgm_1_root.mp3",      color: "#B84A4A", halo: "rgba(184, 74, 74, 0.16)", area: "꼬리뼈 · 골반 바닥", keyword: "안정 · 접지 · 안전감", tip: "앉은 엉덩이와 발바닥이 바닥에 닿는 무게를 천천히 느껴 보세요.", affirm: "나는 지금 이곳에서 안전하게 뿌리 내리고 있습니다." },
+    { id: "sacral",    name: "천골",   full: "스바디스타나", note: "D", hz: "288Hz", file: "chakra_2_sacral.mp3",    bgm: "bgm_2_sacral.mp3",    color: "#CC733D", halo: "rgba(204, 115, 61, 0.17)", area: "아랫배 · 골반 안쪽", keyword: "흐름 · 부드러움 · 회복", tip: "숨이 아랫배에 부드럽게 물결치듯 오르내리는 걸 지켜보세요.", affirm: "감정과 숨이 억지로 버티지 않고 자연스럽게 흐릅니다." },
+    { id: "solar",     name: "태양",   full: "마니푸라",     note: "E", hz: "320Hz", file: "chakra_3_solar.mp3",     bgm: "bgm_3_solar.mp3",     color: "#C99A2E", halo: "rgba(201, 154, 46, 0.17)", area: "명치 · 윗배 중심", keyword: "자신감 · 온기 · 중심", tip: "명치 안쪽에 작고 따뜻한 햇살이 켜지는 장면을 떠올려 보세요.", affirm: "내 안의 고요한 힘과 따뜻한 중심을 믿습니다." },
+    { id: "heart",     name: "심장",   full: "아나하타",     note: "F", hz: "341Hz", file: "chakra_4_heart.mp3",     bgm: "bgm_4_heart.mp3",     color: "#4A805B", halo: "rgba(74, 128, 91, 0.18)", area: "가슴 한가운데", keyword: "자비 · 수용 · 연결", tip: "들이마실 때 가슴이 넓어지고, 내쉴 때 어깨 긴장이 녹아내려요.", affirm: "나와 내 곁의 모두를 다정한 숨으로 받아들입니다." },
+    { id: "throat",    name: "목",     full: "비슈다",       note: "G", hz: "384Hz", file: "chakra_5_throat.mp3",    bgm: "bgm_5_throat.mp3",    color: "#467BA6", halo: "rgba(70, 123, 166, 0.17)", area: "목 앞 · 쇄골 사이", keyword: "표현 · 맑음 · 비움", tip: "턱과 어금니 힘을 풀고, 목 안쪽으로 시원한 공기가 드나들게 해요.", affirm: "내 안의 진심이 맑고 부드러운 숨으로 흘러나옵니다." },
+    { id: "third_eye", name: "제3눈",  full: "아즈나",       note: "A", hz: "427Hz", file: "chakra_6_third_eye.mp3", bgm: "bgm_6_third_eye.mp3", color: "#53528F", halo: "rgba(83, 82, 143, 0.18)", area: "미간 · 눈썹 사이", keyword: "직관 · 집중 · 명료함", tip: "감은 눈을 미간에 부드럽게 모으고 생각은 구름처럼 흘려보내요.", affirm: "잡음 너머의 고요한 시선으로 지금을 맑게 바라봅니다." },
+    { id: "crown",     name: "왕관",   full: "사하스라라",   note: "B", hz: "480Hz", file: "chakra_7_crown.mp3",     bgm: "bgm_7_crown.mp3",     color: "#7A568E", halo: "rgba(122, 86, 142, 0.18)", area: "정수리 위", keyword: "고요 · 확장 · 평정", tip: "정수리가 하늘 쪽으로 가볍게 열리는 느낌으로 길게 내쉬어 보세요.", affirm: "모든 애씀을 내려놓고 깊은 고요 속에 머뭅니다." }
+  ];
+
+  const WEATHERS = [
+    {
+      id: "sunny",
+      label: "맑음",
+      svg: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`
+    },
+    {
+      id: "partly",
+      label: "구름",
+      svg: `<svg viewBox="0 0 24 24"><path d="M12 3v1.5M5.6 5.6l1.1 1.1M18.4 5.6l-1.1 1.1"/><path d="M9 12a4 4 0 0 1 7.6-1"/><path d="M6.5 19h10a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 7.2 11 3.5 3.5 0 0 0 6.5 19Z"/></svg>`
+    },
+    {
+      id: "cloudy",
+      label: "흐림",
+      svg: `<svg viewBox="0 0 24 24"><path d="M6.5 18h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.5 8.5 4 4 0 0 0 6.5 18Z"/></svg>`
+    },
+    {
+      id: "rain",
+      label: "비",
+      svg: `<svg viewBox="0 0 24 24"><path d="M6.5 15h11a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8.2 7 3.5 3.5 0 0 0 6.5 15Z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg>`
+    },
+    {
+      id: "wind",
+      label: "바람",
+      svg: `<svg viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 13h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 18h7"/></svg>`
+    }
+  ];
+
+  const POSES = [
+    {
+      key: "d1",
+      dayLabel: "월",
+      shortName: "애벌레",
+      title: "애벌레 자세",
+      sub: "하루 종일 눌려 있던 척추에 조용한 숨 공간을 내어줘요",
+      video: "reel_caterpillar.webp",
+      videoCaption: "앉은 채로 눈을 반쯤 감고 영상의 고요함을 바라보세요",
+      steps: [
+        { k: "바라보기", v: "화면 속 움직임을 따라가며 등 뒤로 넓어지는 숨을 3분 동안 가만히 지켜봐요." },
+        { k: "해 본다면", v: "다리를 뻗고 앉아 상체를 앞으로 툭 맡겨요. 목뼈부터 꼬리뼈까지 하나씩 늘어나는 걸 느껴 보세요." }
+      ],
+      note: "의자에 앉아 고개만 가볍게 숙이고 눈을 감아도 충분한 3분 명상이에요.",
+      quote: "이제 요가의 가르침을 시작한다.",
+      source: "『요가수트라』 1.1",
+      sanskrit: "atha yogānuśāsanam"
+    },
+    {
+      key: "d2",
+      dayLabel: "화",
+      shortName: "신발끈",
+      title: "신발끈 자세",
+      sub: "생각과 생각 사이의 작은 틈새를 가만히 살펴보세요",
+      video: "reel_shoelace.webp",
+      videoCaption: "잠깐 멈춰 서서, 생각 사이의 작은 여백을 느껴 보세요",
+      steps: [
+        { k: "바라보기", v: "바쁜 하루의 속도를 잠시 늦추고, 들숨과 날숨 사이의 짧은 쉼을 바라봐요." },
+        { k: "해 본다면", v: "무릎을 포개 편안히 앉아 골반과 허리에 닿는 무게를 천천히 내려놓아요." }
+      ],
+      note: "마음이 복잡할 때는 자세 대신 숨이 닿는 코끝의 온도만 3분 따라가 보세요.",
+      quote: "요가는 마음의 작용을 고요히 멈추는 것이다.",
+      source: "『요가수트라』 1.2",
+      sanskrit: "yogaś citta-vṛtti-nirodhaḥ"
+    },
+    {
+      key: "d3",
+      dayLabel: "수",
+      shortName: "드래곤플라이",
+      title: "드래곤플라이",
+      sub: "내 몸이 어디까지인지 알고, 그 자리에서 편하게 숨 쉬어요",
+      video: "reel_dragonfly.webp",
+      videoCaption: "얼마나 내려가는지는 중요하지 않아요. 지금 편하게 숨 쉬는 곳까지",
+      steps: [
+        { k: "바라보기", v: "더 잘하려고 애쓰지 않아도 되는 화면 속 평온함을 조용히 머금어 보세요." },
+        { k: "해 본다면", v: "다리를 편한 만큼만 벌리고 무릎을 살짝 굽혀도 좋아요. 허리가 편안한 자리에서 멈춰요." }
+      ],
+      note: "오늘의 수련을 정하는 건 유연함이 아니라, 지금 나를 다정하게 바라보는 눈길이에요.",
+      quote: "꾸준한 수련과 내려놓음을 통해 마음은 고요해진다.",
+      source: "『요가수트라』 1.12",
+      sanskrit: "abhyāsa-vairāgyābhyāṁ tan-nirodhaḥ"
+    },
+    {
+      key: "d4",
+      dayLabel: "목",
+      shortName: "안장",
+      title: "안장 자세",
+      sub: "오늘 열리는 만큼이 오늘의 모양이에요",
+      video: "reel_saddle.webp",
+      videoCaption: "책상에서 굳어 있던 마음을 천천히 열어 두는 시간",
+      steps: [
+        { k: "바라보기", v: "가슴이 열리고 호흡이 길어지는 장면을 보며 내 어깨 힘을 가볍게 풀어요." },
+        { k: "해 본다면", v: "볼스터 대신 베개나 쿠션을 등 뒤에 받치고 천천히 기대어 숨 쉬어 보세요." }
+      ],
+      note: "앉은 채 두 손을 허벅지 위에 올려놓고 가슴으로만 숨을 쉬어도 충분히 좋아요.",
+      quote: "자세는 단단하고 편안해야 한다.",
+      source: "『요가수트라』 2.46",
+      sanskrit: "sthira-sukham āsanam"
+    },
+    {
+      key: "d5",
+      dayLabel: "금",
+      shortName: "트위스트",
+      title: "트위스트",
+      sub: "좋아함과 집착의 얇은 경계를 부드럽게 관찰해 봐요",
+      video: "reel_twist.webp",
+      videoCaption: "편안함이 두 배가 되는 자리에서 한 주를 가볍게 비워 내요",
+      steps: [
+        { k: "바라보기", v: "비틀고 풀어내는 부드러운 결을 바라보며 머릿속의 묵은 생각도 살짝 흘려보내요." },
+        { k: "해 본다면", v: "옆으로 누워 다리를 고정하고 윗가슴과 시선을 천천히 열어 허리 부담을 줄여 보세요." }
+      ],
+      note: "오늘 하루 애썼던 일의 결과는 내려놓고, 숨이 드나드는 지금 이 순간에만 머물러요.",
+      quote: "그대는 행위할 뿐, 그 결과에 마음을 묶지 말라.",
+      source: "『바가바드 기타』 2.47",
+      sanskrit: "karmaṇy evādhikāras te mā phaleṣu kadācana"
+    },
+    {
+      key: "d6",
+      dayLabel: "토",
+      shortName: "드래곤",
+      title: "드래곤 자세",
+      sub: "한 호흡씩 깊게 머물며 균형과 평정을 만나요",
+      video: "reel_dragon.webp",
+      videoCaption: "릴라요가 스튜디오의 고요한 빛과 함께 천천히 호흡해요",
+      steps: [
+        { k: "바라보기", v: "천천히 흐르는 빛과 움직임을 따라, 들숨보다 날숨을 조금 더 길게 내쉬어 보세요." },
+        { k: "해 본다면", v: "앞 무릎 아래 담요를 받치고 볼스터에 상체를 기대어 고관절과 어깨에 힘을 빼요." }
+      ],
+      note: "흔들리는 생각이 스쳐 가도 괜찮아요. 다시 싱잉볼의 여운으로 조용히 돌아오면 돼요.",
+      quote: "흔들림 없는 평정함을 곧 요가라 부른다.",
+      source: "『바가바드 기타』 2.48",
+      sanskrit: "samatvaṁ yoga ucyate"
+    },
+    {
+      key: "d7",
+      dayLabel: "일",
+      shortName: "다운독",
+      title: "다운독",
+      sub: "일주일의 무게를 손과 발바닥으로 흘려보내며 쉬어요",
+      video: "reel_downdog.webp",
+      videoCaption: "무릎을 부드럽게 구부리며 다리와 허리의 긴장을 풀었다 조였다 해요",
+      svg: `<svg viewBox="0 0 120 78" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="14" y1="64" x2="106" y2="64" opacity="0.35"/>
+        <path d="M26 63 L60 18 L94 63"/>
+        <circle cx="48" cy="40" r="5"/>
+      </svg>`,
+      steps: [
+        { k: "바라보기", v: "눈을 감거나 고요한 선을 바라보며 지난 일주일 동안 나를 지탱해 준 발바닥에 고마움을 전해요." },
+        { k: "해 본다면", v: "손바닥과 발바닥을 넓게 펼치고 무릎을 살짝 굽혀 등을 길게 펴요. 5~10번 숨 쉬고 아기 자세로 쉬어요." }
+      ],
+      note: "처음엔 무릎을 부드럽게 구부리고 시작해요. 관절에 갑작스러운 부담 없이 천천히 가동범위를 살펴보세요.",
+      quote: "애쓰는 힘을 부드럽게 내려놓고 무한함에 마음을 맡길 때, 자세는 자연스레 완성된다.",
+      source: "『요가수트라』 2.47",
+      sanskrit: "prayatna-śaithilyānanta-samāpattibhyām"
+    }
+  ];
+
+  const BODY_POSE_REC = {
+    sunny:  { poseKey: "d4", reason: "몸이 맑고 가벼운 날이에요. 가슴과 고관절을 열어 기운이 고르게 흐르도록 도와줘요." },
+    partly: { poseKey: "d3", reason: "조금 뻐근한 곳이 있다면 무리하지 않고 지금 편안한 자리에서 부드럽게 풀어 주세요." },
+    cloudy: { poseKey: "d5", reason: "몸이 무겁고 찌뿌둥할 때 등을 살살 비틀면 정체된 숨결이 깨어나요." },
+    rain:   { poseKey: "d1", reason: "지치고 축 처지는 날엔 상체를 앞으로 툭 맡기고 포근히 쉬어가도 괜찮아요." },
+    wind:   { poseKey: "d2", reason: "몸이 들뜨거나 긴장될 땐 골반 아래로 무게를 모아 중심을 잡아 보세요." }
+  };
+
+  const MIND_ENERGY_REC = {
+    sunny: {
+      chakraId: "heart",
+      energy: "열린 기쁨을 나누고 평정을 유지하는 에너지",
+      quote: "우정과 자비, 기쁨과 평정의 마음을 기를 때 마음은 고요하고 맑아진다.",
+      source: "『요가수트라』 1.33",
+      sanskrit: "maitrī-karuṇā-muditopekṣāṇāṁ bhāvanātaś citta-prasādanam"
+    },
+    partly: {
+      chakraId: "throat",
+      energy: "뭉친 생각과 표현을 부드럽게 흘려보내는 에너지",
+      quote: "조용한 숨으로 몸을 맑히고, 지나친 생각은 잠시 곁에 두어도 좋다.",
+      source: "『요가수트라』 1.34",
+      sanskrit: "pracchardana-vidhāraṇābhyāṁ vā prāṇasya"
+    },
+    cloudy: {
+      chakraId: "solar",
+      energy: "가라앉은 마음에 따뜻한 중심의 힘을 채우는 에너지",
+      quote: "흔들림 없는 평정함을 곧 요가라 부른다.",
+      source: "『바가바드 기타』 2.48",
+      sanskrit: "samatvaṁ yoga ucyate"
+    },
+    rain: {
+      chakraId: "sacral",
+      energy: "젖은 감정을 억누르지 않고 유연하게 흐르게 두는 에너지",
+      quote: "애쓰는 힘을 부드럽게 내려놓고 무한함에 마음을 맡길 때, 자세는 자연스레 완성된다.",
+      source: "『요가수트라』 2.47",
+      sanskrit: "prayatna-śaithilyānanta-samāpattibhyām"
+    },
+    wind: {
+      chakraId: "root",
+      energy: "분주하고 산만한 마음을 땅으로 단단히 접지하는 에너지",
+      quote: "요가는 마음의 작용을 고요히 멈추는 것이다.",
+      source: "『요가수트라』 1.2",
+      sanskrit: "yogaś citta-vṛtti-nirodhaḥ"
+    }
+  };
+
+  const COMBO_OVERRIDES = {
+    "sunny+sunny": {
+      poseKey: "d7",
+      chakraId: "crown",
+      reason: "몸도 마음도 맑게 열린 날이에요. 손끝부터 정수리까지 가볍게 이어 보세요."
+    },
+    "rain+rain": {
+      poseKey: "d1",
+      chakraId: "root",
+      reason: "몸과 마음 모두 비에 젖어 무거운 날엔 바닥에 단단히 기대어 충분히 쉬는 게 먼저예요."
+    },
+    "wind+cloudy": {
+      poseKey: "d6",
+      chakraId: "third_eye",
+      reason: "흔들리는 몸과 흐릿한 마음을 한 점의 호흡으로 모아 차분히 바라보세요."
+    },
+    "sunny+wind": {
+      poseKey: "d6",
+      chakraId: "root",
+      reason: "체력은 좋은데 마음이 분주한 날이에요. 발바닥과 골반으로 에너지를 차분히 내려 보세요."
+    },
+    "cloudy+partly": {
+      poseKey: "d5",
+      chakraId: "throat",
+      reason: "답답한 가슴과 묵은 생각을 부드러운 트위스트와 긴 날숨으로 비워 내 보세요."
+    }
+  };
+
+  function getWeatherRecommendation(bodyId, mindId) {
+    if (!bodyId && !mindId) return null;
+    const bodyBase = BODY_POSE_REC[bodyId] || BODY_POSE_REC[mindId];
+    const mindBase = MIND_ENERGY_REC[mindId] || MIND_ENERGY_REC[bodyId];
+    const combo = (bodyId && mindId) ? COMBO_OVERRIDES[`${bodyId}+${mindId}`] : null;
+    const poseKey = combo ? combo.poseKey : bodyBase.poseKey;
+    const poseIdx = POSES.findIndex(p => p.key === poseKey);
+    const chakraId = combo ? combo.chakraId : mindBase.chakraId;
+    const chakra = CHAKRAS.find(c => c.id === chakraId) || CHAKRAS[3];
+    const reason = combo
+      ? combo.reason
+      : (bodyId && mindId)
+        ? `${bodyBase.reason} 마음에는 ${mindBase.energy}를 더해 봐요.`
+        : bodyId
+          ? bodyBase.reason
+          : `${mindBase.energy}를 채워 주는 시간이에요.`;
+
+    return {
+      bodyId,
+      mindId,
+      poseIdx: poseIdx >= 0 ? poseIdx : currentIdx,
+      pose: POSES[poseIdx >= 0 ? poseIdx : currentIdx],
+      chakra,
+      reason,
+      quote: mindBase.quote,
+      source: mindBase.source,
+      sanskrit: mindBase.sanskrit
+    };
+  }
+
+  let appliedQuoteOverride = null;
+  try {
+    const rawOverride = sessionStorage.getItem("stillness_weather_quote");
+    if (rawOverride) appliedQuoteOverride = JSON.parse(rawOverride);
+  } catch (_) {}
+
+  const CHALLENGE_TIERS = [
+    { level: 0, name: "고요의 문 앞", desc: "첫 숨을 남기면 1단계 · 씨앗이 열려요.", color: "#8D9A8B" },
+    { level: 1, name: "씨앗",       desc: "뿌리를 내리고 첫 고요의 숨을 심었어요.", color: "#B84A4A" },
+    { level: 2, name: "물결",       desc: "부드럽게 흐르며 몸과 마음을 적셔요.", color: "#CC733D" },
+    { level: 3, name: "불꽃",       desc: "따뜻한 중심의 힘이 안에서 깨어나요.", color: "#C99A2E" },
+    { level: 4, name: "바람",       desc: "가슴이 열리고 호흡이 한결 넓어져요.", color: "#4A805B" },
+    { level: 5, name: "하늘",       desc: "맑은 소리처럼 복잡한 생각이 비워져요.", color: "#467BA6" },
+    { level: 6, name: "별빛",       desc: "고요한 밤 속에서 나만의 빛이 선명해져요.", color: "#53528F" },
+    { level: 7, name: "천상계",     desc: "일곱 날의 숨이 모여 가장 맑은 자리에 닿았어요.", color: "#7A568E" }
+  ];
+
+  function toISODate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseISODate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function addDays(dateObj, n) {
+    const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + n);
+    return d;
+  }
+
+  function fmtShortDate(d) {
+    return `${d.getMonth() + 1}/${d.getDate()}`;
+  }
+
+  function fmtDotDate(d) {
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  const todayDateObj = new Date();
+  const todayISO = toISODate(todayDateObj);
+  const savedStartISO = localStorage.getItem("challenge_start") || "";
+  let challengeStartISO = parseISODate(savedStartISO) ? savedStartISO : todayISO;
+
+  function getChallengeDate(idx) {
+    const base = parseISODate(challengeStartISO) || new Date();
+    return addDays(base, idx);
+  }
+
+  function getTodayChallengeIdx() {
+    const base = parseISODate(challengeStartISO);
+    if (!base) return 0;
+    const todayStart = new Date(todayDateObj.getFullYear(), todayDateObj.getMonth(), todayDateObj.getDate());
+    const diff = Math.round((todayStart - base) / 86400000);
+    if (diff >= 0 && diff < POSES.length) return diff;
+    return 0;
+  }
+
+  const CIRCUMFERENCE = 2 * Math.PI * 104;
+  const ringEl = document.getElementById("ringProgress");
+  ringEl.style.strokeDasharray = String(CIRCUMFERENCE);
+  ringEl.style.strokeDashoffset = "0";
+
+  const defaultTabIdx = getTodayChallengeIdx();
+  let currentIdx = Number(sessionStorage.getItem("stillness_tab") ?? defaultTabIdx);
+  if (Number.isNaN(currentIdx) || currentIdx < 0 || currentIdx >= POSES.length) currentIdx = defaultTabIdx;
+
+  let totalSec = 180;
+  let remainingSec = 180;
+  let timerId = null;
+  let breathId = null;
+  let breathStep = 0;
+  let toastTimer = null;
+
+  let bellOn = localStorage.getItem("pref_bell") !== "off";
+  let bgmOn = localStorage.getItem("pref_bgm") === "on";
+  let selectedChakraId = localStorage.getItem("pref_chakra") || "heart";
+  if (!CHAKRAS.some(c => c.id === selectedChakraId)) selectedChakraId = "heart";
+
+  const weekStrip = document.getElementById("weekStrip");
+  const cycleCount = document.getElementById("cycleCount");
+  const challengeCard = document.getElementById("challengeCard");
+  const stageDot = document.getElementById("stageDot");
+  const stageName = document.getElementById("stageName");
+  const stageDesc = document.getElementById("stageDesc");
+  const startDateInput = document.getElementById("startDateInput");
+  const progressSegments = document.getElementById("progressSegments");
+  const challengeRange = document.getElementById("challengeRange");
+  const toggleTiersBtn = document.getElementById("toggleTiersBtn");
+  const tierList = document.getElementById("tierList");
+  const newCycleBtn = document.getElementById("newCycleBtn");
+  const resetConfirmBar = document.getElementById("resetConfirmBar");
+  const cancelResetCycle = document.getElementById("cancelResetCycle");
+  const confirmResetCycle = document.getElementById("confirmResetCycle");
+  const bodyWeather = document.getElementById("bodyWeather");
+  const mindWeather = document.getElementById("mindWeather");
+  const weatherSummary = document.getElementById("weatherSummary");
+  const weatherRec = document.getElementById("weatherRec");
+  const quoteResetBtn = document.getElementById("quoteResetBtn");
+  const poseTitle = document.getElementById("poseTitle");
+  const poseSub = document.getElementById("poseSub");
+  const videoArch = document.getElementById("videoArch");
+  const poseSteps = document.getElementById("poseSteps");
+  const gentleNote = document.getElementById("gentleNote");
+  const quoteText = document.getElementById("quoteText");
+  const quoteSource = document.getElementById("quoteSource");
+  const copyField = document.getElementById("copyField");
+  const saveHint = document.getElementById("saveHint");
+  const timerDigits = document.getElementById("timerDigits");
+  const breathCue = document.getElementById("breathCue");
+  const breathHalo = document.getElementById("breathHalo");
+  const toggleBtn = document.getElementById("toggleBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const stampBtn = document.getElementById("stampBtn");
+  const bellToggle = document.getElementById("bellToggle");
+  const bgmToggle = document.getElementById("bgmToggle");
+  const chakraStrip = document.getElementById("chakraStrip");
+  const chakraLabel = document.getElementById("chakraLabel");
+  const bellAudio = document.getElementById("bellAudio");
+  const bgmAudio = document.getElementById("bgmAudio");
+  const quietToast = document.getElementById("quietToast");
+
+  const BGM_TARGET_VOL = 0.45;
+  let bgmFadeId = null;
+  let bgmEndFadeStarted = false;
+
+  bgmAudio.volume = 0;
+  bellAudio.volume = 0.85;
+
+  const tabMeditation = document.getElementById("tabMeditation");
+  const tabChakraGuide = document.getElementById("tabChakraGuide");
+  const panelMeditation = document.getElementById("panelMeditation");
+  const panelChakraGuide = document.getElementById("panelChakraGuide");
+  const chakraGuideList = document.getElementById("chakraGuideList");
+
+  function setActiveView(viewName) {
+    const isGuide = viewName === "guide";
+    tabMeditation.classList.toggle("active", !isGuide);
+    tabMeditation.setAttribute("aria-selected", String(!isGuide));
+    tabChakraGuide.classList.toggle("active", isGuide);
+    tabChakraGuide.setAttribute("aria-selected", String(isGuide));
+    panelMeditation.hidden = isGuide;
+    panelChakraGuide.hidden = !isGuide;
+    sessionStorage.setItem("stillness_view", viewName);
+    if (isGuide) renderChakraGuide();
+  }
+
+  tabMeditation.addEventListener("click", () => setActiveView("meditation"));
+  tabChakraGuide.addEventListener("click", () => setActiveView("guide"));
+
+  function renderChakraGuide() {
+    chakraGuideList.innerHTML = "";
+    CHAKRAS.forEach((c, idx) => {
+      const card = document.createElement("article");
+      card.className = "chakra-guide-card" + (c.id === selectedChakraId ? " is-selected" : "");
+      card.style.setProperty("--c-hex", c.color);
+      card.innerHTML = `
+        <div class="cg-head">
+          <div class="cg-title-wrap">
+            <span class="cg-orb">${idx + 1}</span>
+            <div>
+              <div class="cg-name">${c.name} 차크라</div>
+              <div class="cg-sub">${c.full} · ${c.note}음</div>
+            </div>
+          </div>
+          <span class="cg-hz">${c.hz}</span>
+        </div>
+        <div class="cg-meta">
+          <span><strong>위치</strong> ${c.area}</span>
+          <span><strong>마음</strong> ${c.keyword}</span>
+        </div>
+        <p class="cg-affirm">“${c.affirm}”</p>
+        <div class="cg-sub">${c.tip}</div>
+        <div class="cg-actions">
+          <button type="button" class="cg-btn" data-listen="${c.id}">소리 듣기</button>
+          <button type="button" class="cg-btn primary" data-pick="${c.id}">이 차크라로 명상하기</button>
+        </div>
+      `;
+      card.querySelector("[data-listen]").addEventListener("click", () => {
+        selectedChakraId = c.id;
+        localStorage.setItem("pref_chakra", c.id);
+        applyChakraTheme();
+        playBell(1);
+        renderChakraGuide();
+      });
+      card.querySelector("[data-pick]").addEventListener("click", () => {
+        selectedChakraId = c.id;
+        localStorage.setItem("pref_chakra", c.id);
+        applyChakraTheme();
+        setActiveView("meditation");
+        playBell(1);
+        showToast(`${c.name} 차크라(${c.hz}) 싱잉볼로 맞췄어요`);
+      });
+      chakraGuideList.appendChild(card);
+    });
+  }
+
+  function clearBgmFade() {
+    if (bgmFadeId) {
+      clearInterval(bgmFadeId);
+      bgmFadeId = null;
+    }
+  }
+
+  function fadeBgmTo(targetVol, durationMs, onDone) {
+    clearBgmFade();
+    const startVol = Number.isFinite(bgmAudio.volume) ? bgmAudio.volume : 0;
+    const steps = Math.max(1, Math.round(durationMs / 60));
+    let step = 0;
+    bgmFadeId = setInterval(() => {
+      step += 1;
+      const ratio = Math.min(1, step / steps);
+      // ease-out curve for gentler tail
+      const eased = 1 - Math.pow(1 - ratio, 2);
+      const next = startVol + (targetVol - startVol) * eased;
+      try { bgmAudio.volume = Math.max(0, Math.min(1, next)); } catch (_) {}
+      if (ratio >= 1) {
+        clearBgmFade();
+        if (typeof onDone === "function") onDone();
+      }
+    }, 60);
+  }
+
+  function showToast(msg) {
+    quietToast.textContent = msg;
+    quietToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => quietToast.classList.remove("show"), 2200);
+  }
+
+  function currentChakra() {
+    return CHAKRAS.find(c => c.id === selectedChakraId) || CHAKRAS[3];
+  }
+
+  function applyChakraTheme() {
+    const c = currentChakra();
+    document.documentElement.style.setProperty("--ring-fill", c.color);
+    breathHalo.style.background = c.halo;
+    chakraLabel.textContent = `${c.name} · ${c.note} (${c.full})`;
+    if (bellAudio.getAttribute("src") !== c.file) {
+      bellAudio.setAttribute("src", c.file);
+      bellAudio.load();
+    }
+    if (bgmAudio.getAttribute("src") !== c.bgm) {
+      const wasPlaying = !bgmAudio.paused && !bgmAudio.ended && bgmAudio.currentTime > 0;
+      bgmAudio.setAttribute("src", c.bgm);
+      bgmAudio.load();
+      if (wasPlaying && bgmOn) startBgmIfEnabled();
+    }
+    if (chakraLabel) {
+      chakraLabel.textContent = `${c.name} · ${c.hz}`;
+    }
+    chakraStrip.innerHTML = "";
+    CHAKRAS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chakra-btn" + (item.id === c.id ? " active" : "");
+      btn.style.setProperty("--c-hex", item.color);
+      btn.setAttribute("aria-pressed", String(item.id === c.id));
+      btn.setAttribute("aria-label", `${item.name} 차크라 (${item.full}, ${item.note}음) 싱잉볼`);
+      btn.innerHTML = `<span class="chakra-orb">${item.note}</span><span class="chakra-name">${item.name}</span>`;
+      btn.addEventListener("click", () => {
+        selectedChakraId = item.id;
+        localStorage.setItem("pref_chakra", item.id);
+        applyChakraTheme();
+        playBell(1);
+      });
+      chakraStrip.appendChild(btn);
+    });
+  }
+
+  function playBell(repeat = 1) {
+    try {
+      const c = currentChakra();
+      if (bellAudio.getAttribute("src") !== c.file) {
+        bellAudio.setAttribute("src", c.file);
+        bellAudio.load();
+      }
+      bellAudio.pause();
+      bellAudio.currentTime = 0;
+      const p = bellAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+      if (repeat === 2) {
+        setTimeout(() => {
+          bellAudio.currentTime = 0;
+          const p2 = bellAudio.play();
+          if (p2 && typeof p2.catch === "function") p2.catch(() => {});
+        }, 2800);
+      }
+    } catch (_) {}
+  }
+
+  function syncSoundUI() {
+    bellToggle.classList.toggle("on", bellOn);
+    bellToggle.setAttribute("aria-pressed", String(bellOn));
+    bgmToggle.classList.toggle("on", bgmOn);
+    bgmToggle.setAttribute("aria-pressed", String(bgmOn));
+  }
+
+  function startBgmIfEnabled() {
+    if (!bgmOn) return;
+    try {
+      clearBgmFade();
+      bgmEndFadeStarted = false;
+      bgmAudio.volume = 0;
+      const p = bgmAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => fadeBgmTo(BGM_TARGET_VOL, 1600)).catch(() => {});
+      } else {
+        fadeBgmTo(BGM_TARGET_VOL, 1600);
+      }
+    } catch (_) {}
+  }
+
+  function pauseBgm(fadeMs = 1200) {
+    try {
+      if (bgmAudio.paused) {
+        clearBgmFade();
+        return;
+      }
+      fadeBgmTo(0, fadeMs, () => {
+        try { bgmAudio.pause(); } catch (_) {}
+      });
+    } catch (_) {}
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function updateRing() {
+    const progress = totalSec > 0 ? (totalSec - remainingSec) / totalSec : 0;
+    ringEl.style.strokeDashoffset = String(CIRCUMFERENCE * progress);
+    timerDigits.textContent = formatTime(remainingSec);
+  }
+
+  function isDone(key) {
+    return localStorage.getItem(`done_${key}`) === "done";
+  }
+
+  function getDoneCount() {
+    return POSES.filter(p => isDone(p.key)).length;
+  }
+
+  function weatherLabel(id) {
+    const found = WEATHERS.find(w => w.id === id);
+    return found ? found.label : "";
+  }
+
+  function renderWeatherRec(savedBody, savedMind) {
+    const rec = getWeatherRecommendation(savedBody, savedMind);
+    if (!rec) {
+      weatherRec.hidden = true;
+      weatherRec.innerHTML = "";
+      return;
+    }
+
+    const isApplied =
+      currentIdx === rec.poseIdx &&
+      selectedChakraId === rec.chakra.id &&
+      appliedQuoteOverride &&
+      appliedQuoteOverride.quote === rec.quote;
+
+    weatherRec.hidden = false;
+    weatherRec.innerHTML = `
+      <div class="rec-top">
+        <div class="rec-picks">
+          <span class="rec-pose-name">추천 자세 · ${rec.pose.title}</span>
+          <span class="rec-chakra-chip">
+            <span class="rec-dot" style="background:${rec.chakra.color}"></span>
+            ${rec.chakra.name} · ${rec.chakra.note}
+          </span>
+        </div>
+      </div>
+      <p class="rec-reason">${rec.reason}</p>
+      <p class="rec-quote-preview">“${rec.quote}”<span>${rec.source}</span></p>
+      <div class="rec-actions">
+        <button type="button" class="rec-apply-btn" id="recApplyBtn">${isApplied ? "추천 구성 적용됨" : "추천 자세 · 차크라 · 문구 맞추기"}</button>
+        ${isApplied ? `<span class="rec-applied-tag">싱잉볼이 ${rec.chakra.name} 음으로 맞춰졌어요</span>` : ""}
+      </div>
+    `;
+
+    const applyBtn = document.getElementById("recApplyBtn");
+    applyBtn.addEventListener("click", () => {
+      // Save weather selection onto target day too if moving to a different day
+      const targetKey = rec.pose.key;
+      if (savedBody) localStorage.setItem(`mood_body_${targetKey}`, savedBody);
+      if (savedMind) localStorage.setItem(`mood_mind_${targetKey}`, savedMind);
+
+      selectedChakraId = rec.chakra.id;
+      localStorage.setItem("pref_chakra", rec.chakra.id);
+
+      appliedQuoteOverride = {
+        forKey: targetKey,
+        bodyId: savedBody,
+        mindId: savedMind,
+        quote: rec.quote,
+        source: rec.source,
+        sanskrit: rec.sanskrit
+      };
+      sessionStorage.setItem("stillness_weather_quote", JSON.stringify(appliedQuoteOverride));
+
+      stopTimer();
+      currentIdx = rec.poseIdx;
+      sessionStorage.setItem("stillness_tab", String(currentIdx));
+      remainingSec = totalSec;
+      try { bgmAudio.currentTime = 0; } catch (_) {}
+      breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
+      renderPose();
+      playBell(1);
+
+      const parts = [];
+      if (savedBody) parts.push(`몸 ${weatherLabel(savedBody)}`);
+      if (savedMind) parts.push(`마음 ${weatherLabel(savedMind)}`);
+      showToast(`${parts.join(" · ")} 맞춤 구성으로 바꿨어요`);
+    });
+  }
+
+  function renderWeather() {
+    const key = POSES[currentIdx].key;
+    const savedBody = localStorage.getItem(`mood_body_${key}`) || "";
+    const savedMind = localStorage.getItem(`mood_mind_${key}`) || "";
+
+    function fillRow(container, kind, saved) {
+      container.innerHTML = "";
+      WEATHERS.forEach(w => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "w-btn" + (saved === w.id ? " selected" : "");
+        b.setAttribute("aria-pressed", String(saved === w.id));
+        b.innerHTML = `${w.svg}<span>${w.label}</span>`;
+        b.addEventListener("click", () => {
+          const storageKey = `mood_${kind}_${key}`;
+          if (localStorage.getItem(storageKey) === w.id) {
+            localStorage.removeItem(storageKey);
+          } else {
+            localStorage.setItem(storageKey, w.id);
+          }
+          renderWeather();
+        });
+        container.appendChild(b);
+      });
+    }
+
+    fillRow(bodyWeather, "body", savedBody);
+    fillRow(mindWeather, "mind", savedMind);
+
+    const bTxt = weatherLabel(savedBody);
+    const mTxt = weatherLabel(savedMind);
+    if (bTxt && mTxt) {
+      weatherSummary.textContent = `몸은 ${bTxt}, 마음은 ${mTxt}`;
+    } else if (bTxt) {
+      weatherSummary.textContent = `몸은 ${bTxt}`;
+    } else if (mTxt) {
+      weatherSummary.textContent = `마음은 ${mTxt}`;
+    } else {
+      weatherSummary.textContent = "가볍게 눌러 살펴보세요";
+    }
+
+    renderWeatherRec(savedBody, savedMind);
+  }
+
+  function renderChallengeCard() {
+    const doneCount = getDoneCount();
+    const tier = CHALLENGE_TIERS[doneCount] || CHALLENGE_TIERS[0];
+    const startDate = getChallengeDate(0);
+    const endDate = getChallengeDate(POSES.length - 1);
+
+    challengeCard.classList.toggle("ascended", doneCount === 7);
+    stageDot.style.background = tier.color;
+    stageName.textContent = doneCount === 0 ? tier.name : `${tier.level}단계 · ${tier.name}`;
+    stageDesc.textContent = tier.desc;
+    startDateInput.value = challengeStartISO;
+    challengeRange.textContent = `${fmtDotDate(startDate)} – ${fmtDotDate(endDate).slice(5)}`;
+    cycleCount.textContent = doneCount === 0 ? "0 / 7 · 시작 전" : `${doneCount} / 7 · ${tier.name}`;
+
+    progressSegments.innerHTML = "";
+    for (let i = 1; i <= 7; i += 1) {
+      const seg = document.createElement("div");
+      const t = CHALLENGE_TIERS[i];
+      seg.className = "prog-seg" + (i <= doneCount ? " filled" : "");
+      seg.style.setProperty("--seg-color", t.color);
+      seg.title = `${i}단계 · ${t.name}`;
+      progressSegments.appendChild(seg);
+    }
+
+    tierList.innerHTML = "";
+    for (let i = 1; i <= 7; i += 1) {
+      const t = CHALLENGE_TIERS[i];
+      const item = document.createElement("div");
+      item.className = "tier-item" + (i <= doneCount ? " reached" : "") + (i === doneCount ? " current" : "");
+      item.style.setProperty("--tier-color", t.color);
+      item.innerHTML = `
+        <div class="tier-item-top">
+          <span class="tier-dot"></span>
+          <span class="tier-step-no">${i}일</span>
+        </div>
+        <div class="tier-title">${t.name}</div>
+      `;
+      tierList.appendChild(item);
+    }
+    if (doneCount < 7) {
+      const hint = document.createElement("div");
+      hint.style.cssText = "grid-column: 1 / -1; font-size: 11.5px; color: var(--ink-soft); padding-top: 4px;";
+      hint.textContent = "7일을 모두 마치면 체크한 몸·마음 날씨 총정리와 맞춤 차크라·자세 추천이 열려요.";
+      tierList.appendChild(hint);
+    }
+    renderSevenDaySummary(doneCount);
+  }
+
+  function findTopWeather(kind) {
+    const counts = {};
+    let lastPicked = "";
+    POSES.forEach(p => {
+      const val = localStorage.getItem(`mood_${kind}_${p.key}`) || "";
+      if (val) {
+        counts[val] = (counts[val] || 0) + 1;
+        lastPicked = val;
+      }
+    });
+    const entries = Object.entries(counts);
+    if (entries.length === 0) return { id: "", count: 0, total: 0 };
+    entries.sort((a, b) => b[1] - a[1]);
+    const maxCount = entries[0][1];
+    const tied = entries.filter(e => e[1] === maxCount).map(e => e[0]);
+    const picked = tied.includes(lastPicked) ? lastPicked : entries[0][0];
+    const total = entries.reduce((sum, e) => sum + e[1], 0);
+    return { id: picked, count: maxCount, total };
+  }
+
+  function renderSevenDaySummary(doneCount) {
+    const summaryCard = document.getElementById("summaryCard");
+    if (!summaryCard) return;
+    if (doneCount < 7) {
+      summaryCard.hidden = true;
+      summaryCard.innerHTML = "";
+      return;
+    }
+
+    const topBody = findTopWeather("body");
+    const topMind = findTopWeather("mind");
+    const hasAnyWeather = topBody.total > 0 || topMind.total > 0;
+    const rec = getWeatherRecommendation(topBody.id || "sunny", topMind.id || "sunny");
+
+    const colsHtml = POSES.map((p, idx) => {
+      const b = localStorage.getItem(`mood_body_${p.key}`) || "";
+      const m = localStorage.getItem(`mood_mind_${p.key}`) || "";
+      return `
+        <div class="sw-col">
+          <span class="sw-day">${idx + 1}일</span>
+          <span class="sw-val ${b ? "" : "empty"}">${b ? weatherLabel(b) : "-"}</span>
+          <span class="sw-val ${m ? "" : "empty"}">${m ? weatherLabel(m) : "-"}</span>
+        </div>
+      `;
+    }).join("");
+
+    summaryCard.hidden = false;
+    summaryCard.innerHTML = `
+      <div class="summary-head">
+        <h3 class="summary-title">7일 명상 완성 · 천상계 총정리</h3>
+        <p class="summary-sub">${
+          hasAnyWeather
+            ? "일주일 동안 남긴 몸과 마음의 날씨를 모아 지금 나에게 가장 잘 맞는 차크라와 자세를 골랐어요."
+            : "7일 명상을 모두 마쳤어요! 날씨를 체크해 두면 다음 총정리에서 더 정교하게 추천해 드려요."
+        }</p>
+      </div>
+      <div class="summary-weather-grid" aria-label="7일 몸·마음 날씨 흐름">${colsHtml}</div>
+      <div class="summary-stats">
+        <div class="stat-box">
+          <span class="stat-label">자주 나타난 몸 날씨</span>
+          <span class="stat-value">${topBody.id ? `${weatherLabel(topBody.id)} (${topBody.count}일)` : "아직 기록 없음"}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">자주 나타난 마음 날씨</span>
+          <span class="stat-value">${topMind.id ? `${weatherLabel(topMind.id)} (${topMind.count}일)` : "아직 기록 없음"}</span>
+        </div>
+      </div>
+      <div class="summary-rec-box" style="--c-hex:${rec.chakra.color}">
+        <div class="summary-rec-top">
+          <span class="summary-rec-chip">
+            <span class="summary-rec-dot"></span>
+            추천 차크라 · ${rec.chakra.name} (${rec.chakra.full} · ${rec.chakra.hz})
+          </span>
+          <span class="summary-rec-pose">추천 자세 · ${rec.pose.title}</span>
+        </div>
+        <p class="summary-rec-reason">${rec.reason}</p>
+        <p class="summary-quote">“${rec.quote}” <span style="font-size:11.5px;color:var(--ink-soft);">— ${rec.source}</span></p>
+        <div class="summary-actions">
+          <button type="button" class="cg-btn" id="summaryListenBtn">소리 듣기</button>
+          <button type="button" class="cg-btn primary" id="summaryApplyBtn" style="--c-hex:${rec.chakra.color}">추천 구성으로 명상하기</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("summaryListenBtn").addEventListener("click", () => {
+      selectedChakraId = rec.chakra.id;
+      localStorage.setItem("pref_chakra", rec.chakra.id);
+      applyChakraTheme();
+      playBell(1);
+    });
+
+    document.getElementById("summaryApplyBtn").addEventListener("click", () => {
+      selectedChakraId = rec.chakra.id;
+      localStorage.setItem("pref_chakra", rec.chakra.id);
+      appliedQuoteOverride = {
+        forKey: rec.pose.key,
+        bodyId: topBody.id,
+        mindId: topMind.id,
+        quote: rec.quote,
+        source: rec.source,
+        sanskrit: rec.sanskrit
+      };
+      sessionStorage.setItem("stillness_weather_quote", JSON.stringify(appliedQuoteOverride));
+      stopTimer(600);
+      currentIdx = rec.poseIdx;
+      sessionStorage.setItem("stillness_tab", String(currentIdx));
+      remainingSec = totalSec;
+      try { bgmAudio.currentTime = 0; } catch (_) {}
+      breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
+      renderPose();
+      playBell(1);
+      showToast(`${rec.chakra.name} 차크라 · ${rec.pose.title}로 맞췄어요`);
+    });
+  }
+
+  function renderWeek() {
+    weekStrip.innerHTML = "";
+    POSES.forEach((p, idx) => {
+      const dateObj = getChallengeDate(idx);
+      const iso = toISODate(dateObj);
+      const dayNum = idx + 1;
+      const done = isDone(p.key);
+      const isToday = iso === todayISO;
+      const tier = CHALLENGE_TIERS[dayNum];
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-bead" + (idx === currentIdx ? " active" : "") + (done ? " done" : "") + (isToday ? " is-today" : "");
+      btn.style.setProperty("--tier-color", tier.color);
+      btn.setAttribute("aria-label", `${dayNum}일차 ${fmtShortDate(dateObj)} ${p.title}${done ? " 완료" : ""}`);
+      btn.innerHTML = `<span class="bead-circle">${done ? "✓" : dayNum}</span><span class="bead-date">${fmtShortDate(dateObj)}</span><span class="bead-label">${p.shortName}</span>`;
+      btn.addEventListener("click", () => selectDay(idx));
+      weekStrip.appendChild(btn);
+    });
+    renderChallengeCard();
+  }
+
+  function renderVideo(p) {
+    if (p.video) {
+      videoArch.innerHTML = `
+        <img src="${p.video}" alt="${p.title} 명상 움직임" loading="eager">
+        <div class="video-scrim"></div>
+        <div class="video-caption">${p.videoCaption}</div>
+      `;
+    } else {
+      videoArch.innerHTML = `
+        <div class="video-placeholder">
+          ${p.svg || ""}
+          <span>영상을 불러오는 중이에요</span>
+        </div>
+      `;
+    }
+  }
+
+  function renderPose() {
+    const p = POSES[currentIdx];
+    poseTitle.textContent = p.title;
+    poseSub.textContent = p.sub;
+    renderVideo(p);
+
+    poseSteps.innerHTML = p.steps.map(s =>
+      `<li class="step-item"><span class="step-label">${s.k}</span><span>${s.v}</span></li>`
+    ).join("");
+    gentleNote.textContent = p.note;
+    const useOverride = appliedQuoteOverride && appliedQuoteOverride.forKey === p.key;
+    if (useOverride) {
+      quoteText.textContent = `“${appliedQuoteOverride.quote}”`;
+      quoteSource.innerHTML = `${appliedQuoteOverride.source} · 날씨 맞춤<span class="quote-sanskrit">${appliedQuoteOverride.sanskrit}</span>`;
+      quoteResetBtn.hidden = false;
+    } else {
+      quoteText.textContent = `“${p.quote}”`;
+      quoteSource.innerHTML = `${p.source}<span class="quote-sanskrit">${p.sanskrit}</span>`;
+      quoteResetBtn.hidden = true;
+    }
+
+    const savedNote = localStorage.getItem(`note_${p.key}`) || "";
+    copyField.value = savedNote;
+    saveHint.textContent = savedNote ? "저장된 필사를 불러왔어요" : "적는 대로 자동 저장돼요";
+
+    const done = isDone(p.key);
+    stampBtn.classList.toggle("is-done", done);
+    stampBtn.textContent = done ? `✓ ${currentIdx + 1}일차 명상 완료됨` : `${currentIdx + 1}일차 고요함 남기기`;
+
+    renderWeek();
+    renderWeather();
+    applyChakraTheme();
+    syncSoundUI();
+    updateRing();
+  }
+
+  function stopTimer(fadeMs = 1200) {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    if (breathId) {
+      clearTimeout(breathId);
+      breathId = null;
+    }
+    pauseBgm(fadeMs);
+    breathHalo.className = "breath-halo";
+    toggleBtn.textContent = remainingSec === 0 ? "다시 시작" : "명상 시작";
+  }
+
+  function runBreathCycle() {
+    if (!timerId) return;
+    const phases = [
+      { cls: "inhale", text: "천천히 들이마셔요", ms: 4000 },
+      { cls: "hold",   text: "잠시 머물러요", ms: 2000 },
+      { cls: "exhale", text: "길게 내려놓아요", ms: 6000 }
+    ];
+    const phase = phases[breathStep % phases.length];
+    breathHalo.className = `breath-halo ${phase.cls}`;
+    breathCue.textContent = phase.text;
+    breathStep += 1;
+    breathId = setTimeout(runBreathCycle, phase.ms);
+  }
+
+  function startTimer() {
+    if (remainingSec <= 0) {
+      remainingSec = totalSec;
+      updateRing();
+    }
+    bgmEndFadeStarted = false;
+    if (bellOn) playBell(1);
+    startBgmIfEnabled();
+    toggleBtn.textContent = "잠시 멈추기";
+    breathStep = 0;
+    timerId = setInterval(() => {
+      remainingSec = Math.max(0, remainingSec - 1);
+      updateRing();
+      if (remainingSec <= 6 && remainingSec > 0 && bgmOn && !bgmEndFadeStarted && !bgmAudio.paused) {
+        bgmEndFadeStarted = true;
+        fadeBgmTo(0, remainingSec * 980);
+      }
+      if (remainingSec === 0) {
+        stopTimer(600);
+        const p = POSES[currentIdx];
+        const dayNum = currentIdx + 1;
+        if (!localStorage.getItem("challenge_start")) {
+          localStorage.setItem("challenge_start", challengeStartISO);
+        }
+        const alreadyDone = isDone(p.key);
+        if (!alreadyDone) {
+          localStorage.setItem(`done_${p.key}`, "done");
+        }
+        const count = getDoneCount();
+        const tier = CHALLENGE_TIERS[count] || CHALLENGE_TIERS[0];
+        if (bellOn) playBell(2);
+        breathCue.textContent = `✓ ${dayNum}일차 명상 완료 · ${tier.name}`;
+        if (!alreadyDone && count === 7) {
+          showToast(`7일 모두 성공! ${tier.name}에 닿았어요`);
+        } else if (!alreadyDone) {
+          showToast(`✓ ${dayNum}일차 완료! ${count}단계 ${tier.name} 승급`);
+        } else {
+          showToast(`${dayNum}일차 3분의 고요함을 마쳤어요`);
+        }
+        renderPose();
+      }
+    }, 1000);
+    runBreathCycle();
+  }
+
+  function selectDay(idx) {
+    stopTimer();
+    currentIdx = idx;
+    sessionStorage.setItem("stillness_tab", String(idx));
+    const stageChakra = CHAKRAS[Math.min(CHAKRAS.length - 1, idx)];
+    if (stageChakra) {
+      selectedChakraId = stageChakra.id;
+      localStorage.setItem("pref_chakra", stageChakra.id);
+    }
+    remainingSec = totalSec;
+    try { bgmAudio.currentTime = 0; } catch (_) {}
+    breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
+    renderPose();
+  }
+
+  quoteResetBtn.addEventListener("click", () => {
+    appliedQuoteOverride = null;
+    sessionStorage.removeItem("stillness_weather_quote");
+    renderPose();
+    showToast("요일 기본 구절로 돌렸어요");
+  });
+
+  toggleBtn.addEventListener("click", () => {
+    if (timerId) {
+      stopTimer();
+      breathCue.textContent = "잠시 쉬는 중이에요";
+    } else {
+      startTimer();
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    stopTimer();
+    remainingSec = totalSec;
+    try { bgmAudio.currentTime = 0; } catch (_) {}
+    breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
+    updateRing();
+  });
+
+  bellToggle.addEventListener("click", () => {
+    bellOn = !bellOn;
+    localStorage.setItem("pref_bell", bellOn ? "on" : "off");
+    syncSoundUI();
+    showToast(bellOn ? "시작·끝 종소리를 켰어요" : "시작·끝 종소리를 껐어요");
+  });
+
+  bgmToggle.addEventListener("click", () => {
+    bgmOn = !bgmOn;
+    localStorage.setItem("pref_bgm", bgmOn ? "on" : "off");
+    syncSoundUI();
+    if (bgmOn && timerId) {
+      startBgmIfEnabled();
+    } else {
+      pauseBgm();
+    }
+    showToast(bgmOn ? "싱잉볼 배경음을 켰어요" : "싱잉볼 배경음을 껐어요");
+  });
+
+  document.querySelectorAll(".dur-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".dur-opt").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      stopTimer();
+      totalSec = Number(btn.dataset.sec);
+      remainingSec = totalSec;
+      breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
+      updateRing();
+    });
+  });
+
+  copyField.addEventListener("input", () => {
+    const key = POSES[currentIdx].key;
+    const val = copyField.value;
+    if (val.trim()) {
+      localStorage.setItem(`note_${key}`, val);
+      saveHint.textContent = "저장되었어요";
+    } else {
+      localStorage.removeItem(`note_${key}`);
+      saveHint.textContent = "적는 대로 자동 저장돼요";
+    }
+  });
+
+  startDateInput.addEventListener("change", () => {
+    const val = startDateInput.value;
+    if (!parseISODate(val)) return;
+    challengeStartISO = val;
+    localStorage.setItem("challenge_start", val);
+    const nextIdx = getTodayChallengeIdx();
+    currentIdx = nextIdx;
+    sessionStorage.setItem("stillness_tab", String(currentIdx));
+    renderPose();
+    showToast(`${fmtShortDate(parseISODate(val))}부터 7일 도전으로 맞췄어요`);
+  });
+
+  toggleTiersBtn.addEventListener("click", () => {
+    const willOpen = tierList.hidden;
+    tierList.hidden = !willOpen;
+    toggleTiersBtn.textContent = willOpen ? "7단계 접기" : "7단계 보기";
+    toggleTiersBtn.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  newCycleBtn.addEventListener("click", () => {
+    resetConfirmBar.hidden = !resetConfirmBar.hidden;
+  });
+
+  cancelResetCycle.addEventListener("click", () => {
+    resetConfirmBar.hidden = true;
+  });
+
+  confirmResetCycle.addEventListener("click", () => {
+    POSES.forEach(p => localStorage.removeItem(`done_${p.key}`));
+    challengeStartISO = todayISO;
+    localStorage.setItem("challenge_start", todayISO);
+    currentIdx = 0;
+    sessionStorage.setItem("stillness_tab", "0");
+    resetConfirmBar.hidden = true;
+    renderPose();
+    showToast("오늘부터 새로운 7일 도전을 시작해요");
+  });
+
+  stampBtn.addEventListener("click", () => {
+    const p = POSES[currentIdx];
+    const dayNum = currentIdx + 1;
+    if (isDone(p.key)) {
+      localStorage.removeItem(`done_${p.key}`);
+      const left = getDoneCount();
+      const tier = CHALLENGE_TIERS[left];
+      showToast(left === 0 ? `${dayNum}일차 도장을 잠시 거뒀어요` : `${dayNum}일차 거둠 · ${left}단계 ${tier.name}`);
+    } else {
+      if (!localStorage.getItem("challenge_start")) {
+        localStorage.setItem("challenge_start", challengeStartISO);
+      }
+      localStorage.setItem(`done_${p.key}`, "done");
+      const count = getDoneCount();
+      const tier = CHALLENGE_TIERS[count];
+      if (count === 7) {
+        if (bellOn) playBell(2);
+        showToast(`7일 모두 성공! ${tier.name}에 닿았어요`);
+      } else {
+        showToast(`${dayNum}일차 완료 · ${count}단계 ${tier.name} 승급`);
+      }
+    }
+    renderPose();
+  });
+
+  renderPose();
+</script>
+</body>
+</html>
