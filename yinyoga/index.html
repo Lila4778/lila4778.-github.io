@@ -2237,6 +2237,7 @@
   const BGM_TARGET_VOL = 0.45;
   let bgmFadeId = null;
   let bgmEndFadeStarted = false;
+  let bgmOutroPlayed = false;
 
   bgmAudio.volume = 0;
   bellAudio.volume = 0.85;
@@ -2324,8 +2325,8 @@
     bgmFadeId = setInterval(() => {
       step += 1;
       const ratio = Math.min(1, step / steps);
-      // ease-out curve for gentler tail
-      const eased = 1 - Math.pow(1 - ratio, 2);
+      // smooth logarithmic-like wave tail so resonance fades naturally
+      const eased = 1 - Math.pow(1 - ratio, 2.4);
       const next = startVol + (targetVol - startVol) * eased;
       try { bgmAudio.volume = Math.max(0, Math.min(1, next)); } catch (_) {}
       if (ratio >= 1) {
@@ -2842,12 +2843,28 @@
     breathId = setTimeout(runBreathCycle, phase.ms);
   }
 
+  function playOutroBowl() {
+    try {
+      const c = currentChakra();
+      if (bellAudio.getAttribute("src") !== c.file) {
+        bellAudio.setAttribute("src", c.file);
+        bellAudio.load();
+      }
+      bellAudio.pause();
+      bellAudio.currentTime = 0;
+      bellAudio.volume = 0.78;
+      const p = bellAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (_) {}
+  }
+
   function startTimer() {
     if (remainingSec <= 0) {
       remainingSec = totalSec;
       updateRing();
     }
     bgmEndFadeStarted = false;
+    bgmOutroPlayed = false;
     if (bellOn) playBell(1);
     startBgmIfEnabled();
     toggleBtn.textContent = "잠시 멈추기";
@@ -2855,12 +2872,18 @@
     timerId = setInterval(() => {
       remainingSec = Math.max(0, remainingSec - 1);
       updateRing();
-      if (remainingSec <= 6 && remainingSec > 0 && bgmOn && !bgmEndFadeStarted && !bgmAudio.paused) {
+      if (remainingSec <= 10 && remainingSec > 0 && bgmOn && !bgmEndFadeStarted) {
         bgmEndFadeStarted = true;
-        fadeBgmTo(0, remainingSec * 980);
+        if (!bgmOutroPlayed) {
+          bgmOutroPlayed = true;
+          playOutroBowl();
+        }
+        if (!bgmAudio.paused) {
+          fadeBgmTo(0, remainingSec * 1000);
+        }
       }
       if (remainingSec === 0) {
-        stopTimer(600);
+        stopTimer(400);
         const p = POSES[currentIdx];
         const dayNum = currentIdx + 1;
         if (!localStorage.getItem("challenge_start")) {
@@ -2872,7 +2895,7 @@
         }
         const count = getDoneCount();
         const tier = CHALLENGE_TIERS[count] || CHALLENGE_TIERS[0];
-        if (bellOn) playBell(2);
+        if (bellOn && !bgmOutroPlayed) playBell(2);
         breathCue.textContent = `✓ ${dayNum}일차 명상 완료 · ${tier.name}`;
         if (!alreadyDone && count === 7) {
           showToast(`7일 모두 성공! ${tier.name}에 닿았어요`);
