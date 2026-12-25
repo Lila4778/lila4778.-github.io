@@ -972,27 +972,42 @@
   .dur-row {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 10px;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    position: relative;
+    z-index: 3;
   }
 
   .dur-opt {
     appearance: none;
+    -webkit-tap-highlight-color: transparent;
     border: none;
     background: transparent;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     font-family: inherit;
-    font-size: 13px;
-    min-height: 36px;
-    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+    min-width: 68px;
+    padding: 0 14px;
     border-radius: 999px;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  }
+
+  .dur-opt:active {
+    transform: scale(0.95);
   }
 
   .dur-opt.active {
-    color: var(--ink);
-    background: var(--mat);
-    font-weight: 600;
+    color: #ffffff;
+    background: var(--tier-color, var(--ink));
+    font-weight: 700;
   }
 
   .sound-row {
@@ -2952,7 +2967,7 @@
         } else if (!alreadyDone) {
           showToast(`✓ ${dayNum}일차 완료! ${count}단계 ${tier.name} 승급`);
         } else {
-          showToast(`${dayNum}일차 3분의 고요함을 마쳤어요`);
+          showToast(`${dayNum}일차 ${Math.round(totalSec / 60)}분의 고요함을 마쳤어요`);
         }
         renderPose();
       }
@@ -3031,11 +3046,17 @@
 
   document.querySelectorAll(".dur-opt").forEach(btn => {
     btn.addEventListener("click", () => {
-      stopTimer();
-      totalSec = Number(btn.dataset.sec);
+      const nextSec = Number(btn.getAttribute("data-sec"));
+      if (![60, 180, 300].includes(nextSec)) return;
+      stopTimer(300);
+      totalSec = nextSec;
       remainingSec = totalSec;
-      localStorage.setItem("pref_dur", String(totalSec));
+      bgmEndFadeStarted = false;
+      bgmOutroPlayed = false;
+      try { bgmAudio.currentTime = 0; } catch (_) {}
+      try { localStorage.setItem("pref_dur", String(totalSec)); } catch (_) {}
       syncDurationUI();
+      toggleBtn.textContent = "명상 시작";
       breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
       updateRing();
       showToast(`${Math.round(totalSec / 60)}분 명상으로 맞췄어요`);
