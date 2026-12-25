@@ -2179,8 +2179,9 @@
   let currentIdx = Number(sessionStorage.getItem("stillness_tab") ?? defaultTabIdx);
   if (Number.isNaN(currentIdx) || currentIdx < 0 || currentIdx >= POSES.length) currentIdx = defaultTabIdx;
 
-  let totalSec = 180;
-  let remainingSec = 180;
+  const savedDurRaw = Number(localStorage.getItem("pref_dur"));
+  let totalSec = [60, 180, 300].includes(savedDurRaw) ? savedDurRaw : 180;
+  let remainingSec = totalSec;
   let timerId = null;
   let breathId = null;
   let breathStep = 0;
@@ -2704,7 +2705,12 @@
         <p class="summary-quote">“${rec.quote}” <span style="font-size:11.5px;color:var(--ink-soft);">— ${rec.source}</span></p>
         <div class="summary-actions">
           <button type="button" class="cg-btn" id="summaryListenBtn">소리 듣기</button>
+          <button type="button" class="cg-btn" id="summaryShareBtn">결과 공유</button>
           <button type="button" class="cg-btn primary" id="summaryApplyBtn" style="--c-hex:${rec.chakra.color}">추천 구성으로 명상하기</button>
+        </div>
+        <div id="summaryShareBox" hidden style="margin-top:10px;">
+          <textarea id="summaryShareText" readonly rows="7" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:12.5px;line-height:1.55;color:var(--ink);background:var(--surface);resize:none;-webkit-user-select:text;user-select:text;"></textarea>
+          <p style="margin:6px 0 0;font-size:11.5px;color:var(--ink-soft);">위 내용을 길게 눌러 복사해 카톡이나 메모에 붙여넣을 수 있어요.</p>
         </div>
       </div>
     `;
@@ -2714,6 +2720,50 @@
       localStorage.setItem("pref_chakra", rec.chakra.id);
       applyChakraTheme();
       playBell(1);
+    });
+
+    document.getElementById("summaryShareBtn").addEventListener("click", async () => {
+      const bodyTxt = topBody.id ? `${weatherLabel(topBody.id)} (${topBody.count}일)` : "기록 없음";
+      const mindTxt = topMind.id ? `${weatherLabel(topMind.id)} (${topMind.count}일)` : "기록 없음";
+      const shareText = [
+        "7일 인요가 명상 완성 · 천상계",
+        `• 자주 나타난 몸 날씨: ${bodyTxt}`,
+        `• 자주 나타난 마음 날씨: ${mindTxt}`,
+        `• 추천 차크라: ${rec.chakra.name} (${rec.chakra.full} · ${rec.chakra.hz})`,
+        `• 추천 자세: ${rec.pose.title}`,
+        `• 구절: “${rec.quote}” — ${rec.source}`,
+        "",
+        "하루3분 인요가 해보기:",
+        "https://lila4778.github.io/lila4778.-github.io/yinyoga/"
+      ].join("\n");
+
+      const shareBox = document.getElementById("summaryShareBox");
+      const shareTa = document.getElementById("summaryShareText");
+      if (shareBox && shareTa) {
+        shareTa.value = shareText;
+        shareBox.hidden = false;
+      }
+
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "하루3분 인요가 · 천상계 총정리", text: shareText });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      if (shareTa) {
+        shareTa.focus();
+        shareTa.select();
+        try {
+          if (document.execCommand("copy")) {
+            showToast("총정리 결과를 복사했어요! 친구에게 붙여넣어 보내 보세요");
+            return;
+          }
+        } catch (_) {}
+      }
+      showToast("아래 상자의 내용을 길게 눌러 복사해 보세요");
     });
 
     document.getElementById("summaryApplyBtn").addEventListener("click", () => {
@@ -2968,15 +3018,27 @@
     showToast(bgmOn ? "싱잉볼 배경음을 켰어요" : "싱잉볼 배경음을 껐어요");
   });
 
+  function syncDurationUI() {
+    const mins = Math.round(totalSec / 60);
+    document.querySelectorAll(".dur-opt").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.sec) === totalSec);
+    });
+    const gh = document.getElementById("guideHeading");
+    if (gh) gh.textContent = `오늘의 ${mins}분 머무름`;
+  }
+
+  syncDurationUI();
+
   document.querySelectorAll(".dur-opt").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".dur-opt").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       stopTimer();
       totalSec = Number(btn.dataset.sec);
       remainingSec = totalSec;
+      localStorage.setItem("pref_dur", String(totalSec));
+      syncDurationUI();
       breathCue.textContent = "바라보며 천천히 숨을 쉬어요";
       updateRing();
+      showToast(`${Math.round(totalSec / 60)}분 명상으로 맞췄어요`);
     });
   });
 
