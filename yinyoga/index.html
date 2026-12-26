@@ -1850,6 +1850,7 @@
 </div>
 
 <audio id="bellAudio" src="chakra_4_heart.mp3" preload="auto"></audio>
+<audio id="outroAudio" src="chakra_4_heart.mp3" preload="auto"></audio>
 <audio id="bgmAudio" src="bgm_1_root.mp3" preload="auto" loop></audio>
 <div class="quiet-toast" id="quietToast" role="status" aria-live="polite"></div>
 
@@ -2247,6 +2248,7 @@
   const chakraStrip = document.getElementById("chakraStrip");
   const chakraLabel = document.getElementById("chakraLabel");
   const bellAudio = document.getElementById("bellAudio");
+  const outroAudio = document.getElementById("outroAudio");
   const bgmAudio = document.getElementById("bgmAudio");
   const quietToast = document.getElementById("quietToast");
 
@@ -2257,6 +2259,7 @@
 
   bgmAudio.volume = 0;
   bellAudio.volume = 0.85;
+  outroAudio.volume = 0.92;
 
   const tabMeditation = document.getElementById("tabMeditation");
   const tabChakraGuide = document.getElementById("tabChakraGuide");
@@ -2371,6 +2374,10 @@
     if (bellAudio.getAttribute("src") !== c.file) {
       bellAudio.setAttribute("src", c.file);
       bellAudio.load();
+    }
+    if (outroAudio.getAttribute("src") !== c.file) {
+      outroAudio.setAttribute("src", c.file);
+      outroAudio.load();
     }
     if (bgmAudio.getAttribute("src") !== c.bgm) {
       const wasPlaying = !bgmAudio.paused && !bgmAudio.ended && bgmAudio.currentTime > 0;
@@ -2908,18 +2915,56 @@
     breathId = setTimeout(runBreathCycle, phase.ms);
   }
 
+  function unlockOutroAudio() {
+    try {
+      const c = currentChakra();
+      if (outroAudio.getAttribute("src") !== c.file) {
+        outroAudio.setAttribute("src", c.file);
+        outroAudio.load();
+      }
+      outroAudio.muted = true;
+      const p = outroAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          outroAudio.pause();
+          outroAudio.currentTime = 0;
+          outroAudio.muted = false;
+        }).catch(() => {
+          outroAudio.muted = false;
+        });
+      } else {
+        outroAudio.pause();
+        outroAudio.currentTime = 0;
+        outroAudio.muted = false;
+      }
+    } catch (_) {
+      try { outroAudio.muted = false; } catch (__) {}
+    }
+  }
+
   function playOutroBowl() {
     try {
       const c = currentChakra();
-      if (bellAudio.getAttribute("src") !== c.file) {
-        bellAudio.setAttribute("src", c.file);
-        bellAudio.load();
+      // Do NOT call load() inside timer callback — keep iOS audio unlock alive
+      if (outroAudio.getAttribute("src") !== c.file) {
+        outroAudio.setAttribute("src", c.file);
       }
-      bellAudio.pause();
-      bellAudio.currentTime = 0;
-      bellAudio.volume = 0.78;
-      const p = bellAudio.play();
-      if (p && p.catch) p.catch(() => {});
+      outroAudio.muted = false;
+      outroAudio.pause();
+      outroAudio.currentTime = 0;
+      outroAudio.volume = 0.92;
+      const p = outroAudio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          // Fallback to bellAudio if outroAudio was blocked
+          try {
+            bellAudio.muted = false;
+            bellAudio.currentTime = 0;
+            bellAudio.volume = 0.9;
+            bellAudio.play().catch(() => {});
+          } catch (_) {}
+        });
+      }
     } catch (_) {}
   }
 
@@ -2930,6 +2975,8 @@
     }
     bgmEndFadeStarted = false;
     bgmOutroPlayed = false;
+    // Unlock outroAudio synchronously inside user gesture so 10s-before-end bowl plays reliably on iOS
+    unlockOutroAudio();
     if (bellOn) playBell(1);
     startBgmIfEnabled();
     toggleBtn.textContent = "잠시 멈추기";
@@ -2937,14 +2984,22 @@
     timerId = setInterval(() => {
       remainingSec = Math.max(0, remainingSec - 1);
       updateRing();
-      if (remainingSec <= 10 && remainingSec > 0 && bgmOn && !bgmEndFadeStarted) {
-        bgmEndFadeStarted = true;
-        if (!bgmOutroPlayed) {
+      if (remainingSec <= 10 && remainingSec > 0) {
+        if (!bgmOutroPlayed && (bgmOn || bellOn)) {
           bgmOutroPlayed = true;
           playOutroBowl();
+          if (breathId) {
+            clearTimeout(breathId);
+            breathId = null;
+          }
+          breathCue.textContent = "곧 명상이 끝나요 · 마지막 호흡";
+          showToast("종료 10초 전 · 마지막 싱잉볼이 울려요");
         }
-        if (!bgmAudio.paused) {
-          fadeBgmTo(0, remainingSec * 1000);
+        if (bgmOn && !bgmEndFadeStarted) {
+          bgmEndFadeStarted = true;
+          if (!bgmAudio.paused) {
+            fadeBgmTo(0, remainingSec * 1000);
+          }
         }
       }
       if (remainingSec === 0) {
