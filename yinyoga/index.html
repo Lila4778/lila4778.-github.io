@@ -1678,12 +1678,68 @@
     gap: 8px;
     flex-wrap: wrap;
   }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .lotus-mascot {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(110, 74, 158, 0.16);
+    box-shadow: 0 2px 8px rgba(74, 48, 110, 0.08);
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lotus-mascot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center 82%;
+    animation: lotusBreath 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .lotus-mascot img.closed {
+    opacity: 0;
+  }
+
+  .lotus-mascot.blinking img.open {
+    opacity: 0;
+  }
+
+  .lotus-mascot.blinking img.closed {
+    opacity: 1;
+  }
+
+  @keyframes lotusBreath {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-1.8px) scale(1.02, 1.04); }
+  }
 </style>
 </head>
 <body>
 <div class="sheet">
   <header class="top-bar">
-    <h1 class="app-title">매일3분->천상계</h1>
+    <div class="brand-row">
+      <div class="lotus-mascot" id="lotusMascot" aria-hidden="true">
+        <img class="open" src="lotus_open.webp" alt="">
+        <img class="closed" src="lotus_closed.webp" alt="">
+      </div>
+      <h1 class="app-title">매일3분->천상계</h1>
+    </div>
     <div class="cycle-count" id="cycleCount">0 / 7 · 시작 전</div>
   </header>
 
@@ -3194,6 +3250,29 @@
   });
 
   renderPose();
+  // Gentle blinking loop for lotus mascot (just like a calm friend breathing beside you)
+  (function initLotusBlink() {
+    const mascot = document.getElementById("lotusMascot");
+    if (!mascot) return;
+    function scheduleBlink() {
+      const waitMs = 2600 + Math.random() * 2600;
+      setTimeout(() => {
+        mascot.classList.add("blinking");
+        setTimeout(() => {
+          mascot.classList.remove("blinking");
+          // Occasional soft double blink
+          if (Math.random() < 0.28) {
+            setTimeout(() => {
+              mascot.classList.add("blinking");
+              setTimeout(() => mascot.classList.remove("blinking"), 140);
+            }, 190);
+          }
+          scheduleBlink();
+        }, 170);
+      }, waitMs);
+    }
+    scheduleBlink();
+  })();
 </script>
 </body>
 </html>
