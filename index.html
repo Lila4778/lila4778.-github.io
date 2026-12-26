@@ -712,7 +712,7 @@
       </div>
 
       <div class="links">
-        <a class="link-card" href="schedule/2027-01-first-week.png" target="_blank" rel="noopener" data-sched-open aria-haspopup="dialog" aria-controls="schedModal">
+        <a class="link-card" href="schedule/2027-01-first-week.png" target="_blank" rel="noopener" data-sched-open data-sched-src="schedule/2027-01-first-week.png" data-sched-title="2027년 1월 첫주(1/4~1/9) 시간표" data-sched-alt="2027년 1월 첫주(1/4~1/9) 릴라요가 주간 시간표" aria-haspopup="dialog" aria-controls="schedModal">
           <div class="icon-box" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="17" rx="3" />
@@ -722,6 +722,22 @@
           <div class="link-body">
             <p class="link-title">2027년 1월 첫주(1/4~1/9) 시간표</p>
             <p class="link-desc">주간 수업 시간표 · 탭해서 크게 보기</p>
+          </div>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+
+        <a class="link-card" href="schedule/2027-01-regular.png" target="_blank" rel="noopener" data-sched-open data-sched-src="schedule/2027-01-regular.png" data-sched-title="2027년 1월 정규 시간표(1/11~)" data-sched-alt="2027년 1월 정규(1/11~) 릴라요가 주간 시간표" aria-haspopup="dialog" aria-controls="schedModal">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <path d="M3 9h18M9 9v12M15 9v12" />
+            </svg>
+          </div>
+          <div class="link-body">
+            <p class="link-title">2027년 1월 정규 시간표(1/11~)</p>
+            <p class="link-desc">정규 주간 시간표 · 탭해서 크게 보기</p>
           </div>
           <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
@@ -856,8 +872,20 @@
       if (!modal) return;
       var lastFocus = null;
 
+      var modalImg = modal.querySelector('.sched-modal-img');
+      var modalOpenLink = modal.querySelector('.sched-modal-btn[href]');
+
       function openModal(trigger) {
         lastFocus = trigger || document.activeElement;
+        if (trigger && trigger.getAttribute) {
+          var src = trigger.getAttribute('data-sched-src');
+          var title = trigger.getAttribute('data-sched-title');
+          var alt = trigger.getAttribute('data-sched-alt');
+          if (src && modalImg) modalImg.setAttribute('src', src);
+          if (alt && modalImg) modalImg.setAttribute('alt', alt);
+          if (title) modal.setAttribute('aria-label', title);
+          if (src && modalOpenLink) modalOpenLink.setAttribute('href', src);
+        }
         modal.hidden = false;
         document.documentElement.classList.add('sched-open');
         var closeBtn = modal.querySelector('[data-sched-close]');
