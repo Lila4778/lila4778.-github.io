@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>매일3분->천상계</title>
+<title>나만의 3분 명상 루틴</title>
 <style>
   /*
     Look exploration (3 distinct physical things):
@@ -1738,7 +1738,7 @@
         <img class="open" src="lotus_open.webp" alt="">
         <img class="closed" src="lotus_closed.webp" alt="">
       </div>
-      <h1 class="app-title">매일3분->천상계</h1>
+      <h1 class="app-title">나만의 3분 명상 루틴</h1>
     </div>
     <div class="cycle-count" id="cycleCount">0 / 7 · 시작 전</div>
   </header>
@@ -2811,7 +2811,7 @@
         `• 추천 자세: ${rec.pose.title}`,
         `• 구절: “${rec.quote}” — ${rec.source}`,
         "",
-        "매일3분->천상계 해보기:",
+        "나만의 3분 명상 루틴 해보기:",
         "https://lila4778.github.io/lila4778.-github.io/yinyoga/"
       ].join("\n");
 
@@ -2824,7 +2824,7 @@
 
       try {
         if (navigator.share) {
-          await navigator.share({ title: "매일3분->천상계 · 7일 명상 총정리", text: shareText });
+          await navigator.share({ title: "나만의 3분 명상 루틴 · 7일 명상 총정리", text: shareText });
           return;
         }
       } catch (err) {
