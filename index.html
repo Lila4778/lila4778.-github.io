@@ -575,6 +575,75 @@
       line-height: 1.6;
       padding-top: 2px;
     }
+
+    /* Timetable lightbox */
+    .sched-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+      background: rgba(18, 21, 18, 0.90);
+      overscroll-behavior: contain;
+    }
+
+    .sched-modal[hidden] {
+      display: none;
+    }
+
+    .sched-modal-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+      max-height: calc(100dvh - 110px);
+      border-radius: 14px;
+      background: #f7f2e8;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .sched-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sched-modal-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 241, 232, 0.28);
+      background: rgba(245, 241, 232, 0.12);
+      color: #f5f1e8;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sched-modal-btn:active {
+      background: rgba(245, 241, 232, 0.22);
+    }
+
+    html.sched-open,
+    html.sched-open body {
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -643,6 +712,22 @@
       </div>
 
       <div class="links">
+        <a class="link-card" href="schedule/2027-01-first-week.png" target="_blank" rel="noopener" data-sched-open aria-haspopup="dialog" aria-controls="schedModal">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <path d="M3 9h18M9 9v12M15 9v12" />
+            </svg>
+          </div>
+          <div class="link-body">
+            <p class="link-title">2027년 1월 첫주(1/4~1/9) 시간표</p>
+            <p class="link-desc">주간 수업 시간표 · 탭해서 크게 보기</p>
+          </div>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
+
         <a class="link-card" href="https://m.booking.naver.com/booking/12/bizes/1089341/items/6504768" target="_blank" rel="noopener">
           <div class="icon-box" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -756,5 +841,55 @@
       LILA · LILAYOGA Pohang
     </footer>
   </main>
+
+  <div class="sched-modal" id="schedModal" role="dialog" aria-modal="true" aria-label="2027년 1월 첫주(1/4~1/9) 시간표" hidden>
+    <img class="sched-modal-img" src="schedule/2027-01-first-week.png" alt="2027년 1월 첫주(1/4~1/9) 릴라요가 주간 시간표" width="1080" height="1350" decoding="async" />
+    <div class="sched-modal-bar">
+      <a class="sched-modal-btn" href="schedule/2027-01-first-week.png" target="_blank" rel="noopener">원본 이미지 열기</a>
+      <button type="button" class="sched-modal-btn" data-sched-close>닫기</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('schedModal');
+      if (!modal) return;
+      var lastFocus = null;
+
+      function openModal(trigger) {
+        lastFocus = trigger || document.activeElement;
+        modal.hidden = false;
+        document.documentElement.classList.add('sched-open');
+        var closeBtn = modal.querySelector('[data-sched-close]');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.documentElement.classList.remove('sched-open');
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+          lastFocus.focus({ preventScroll: true });
+        }
+      }
+
+      document.querySelectorAll('[data-sched-open]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          openModal(el);
+        });
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || (e.target.closest && e.target.closest('[data-sched-close]'))) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
